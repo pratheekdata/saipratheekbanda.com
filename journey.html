@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Shipping Lane — Sai Pratheek Banda's Career as a Cargo Route</title>
+  <meta name="description" content="An interactive telling of Sai Pratheek Banda's career as a cargo ship's route — 14 real Maersk projects, a playable automation replay, and a control-tower architecture diagram." />
+  <link rel="canonical" href="https://saipratheekbanda.com/journey.html" />
+  <meta name="theme-color" content="#0b1420" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:title" content="The Shipping Lane — Sai Pratheek Banda" />
+  <meta property="og:description" content="A career in data engineering, told as a cargo ship's route from Hyderabad to the control tower." />
+  <meta property="og:image" content="https://saipratheekbanda.com/assets/og-image.png" />
+  <meta property="og:url" content="https://saipratheekbanda.com/journey.html" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KSQ064FQ5T"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KSQ064FQ5T');</script>
+
+  <link rel="stylesheet" href="journey.css" />
+</head>
+<body>
+
+<a class="manifest-tab" href="#manifest" id="manifest-tab">
+  <svg class="mt-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="1.5" stroke="currentColor" stroke-width="1.4"/><path d="M8.5 8.5h7M8.5 12h7M8.5 15.5h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+  <span class="mt-full">Skip to manifest</span>
+</a>
+<div class="tracker" id="tracker" aria-hidden="true">
+  <span class="tr-label">En route · <b id="tr-port">—</b></span>
+  <span class="tr-bar"><span class="tr-fill" id="tr-fill"></span></span>
+  <span class="tr-pct" id="tr-pct">0%</span>
+</div>
+<nav class="legnav" id="legnav" aria-label="Jump to a leg of the route">
+  <button data-target="hero" data-label="Depart" aria-label="Jump to Depart"></button>
+  <button data-target="journey" data-label="Route" aria-label="Jump to Route"></button>
+  <button data-target="cargo" data-label="Cargo" aria-label="Jump to Cargo"></button>
+  <button data-target="storm" data-label="Storm" aria-label="Jump to Storm"></button>
+  <button data-target="tower" data-label="Control tower" aria-label="Jump to Control Tower"></button>
+  <button data-target="delivery" data-label="Delivery" aria-label="Jump to Delivery"></button>
+</nav>
+
+<section class="hero" id="hero" data-leg="Depart">
+  <div class="hero-inner">
+    <h1>Every shipment<br>has a story.<br><em>So does this career.</em></h1>
+    <p class="lede">Sai Pratheek Banda, Senior Analytics Engineer — six years at Maersk building the
+      data systems behind operational decisions in global shipping. Told here as a cargo route:
+      Hyderabad to the control tower. Scroll to follow the ship from port to port.</p>
+    <div class="hero-ctas">
+      <a class="btn" href="#journey">Start the journey</a>
+      <a class="btn ghost" href="index.html">Main site</a>
+    </div>
+
+    <div class="crate-dock">
+      <div class="waterline" aria-hidden="true"></div>
+      <div class="dockline" aria-hidden="true"></div>
+      <div class="crate" aria-hidden="true">
+        <div class="plate">
+          <b>SPBU 804201-7</b>
+          <span>Max gross 30,480kg</span>
+          <span>Tare 2,200kg · Cube 33.2m³</span>
+        </div>
+      </div>
+    </div>
+    <p class="scrollcue">Departure in 3…2…1</p>
+  </div>
+</section>
+
+<main id="content">
+
+  <section id="journey" data-leg="Route">
+    <h2 class="visually-hidden">The route: career timeline</h2>
+    <div class="lane-rail" aria-hidden="true"></div>
+
+    <p class="port-stop-name" style="padding-top:.6rem"><b>Port 1 of 6</b> · Hyderabad, India — Origin Port</p>
+    <div class="port" data-port="hyd-btech">
+      <div class="buoy"><span class="dot"></span></div>
+      <div class="port-card">
+        <div class="port-code"><span>MGIT · 2017</span></div>
+        <h3>B.Tech, Computer Science Engineering</h3>
+        <p class="org"><a href="https://mgit.ac.in/" target="_blank" rel="noopener">Maturi Venkata Subba Rao (MGIT)</a></p>
+        <p class="note">Where the manifest started — four years learning how systems are actually built, long before any of it touched a shipping company.</p>
+      </div>
+    </div>
+    <div class="port" data-port="hyd-nisum">
+      <div class="buoy"><span class="dot"></span></div>
+      <div class="port-card">
+        <div class="port-code"><span>NISUM · 2017–2018</span></div>
+        <h3><span class="logo-chip"><img src="assets/1nisum.svg" alt="" aria-hidden="true" onerror="this.style.display='none'"></span>Associate Software Engineer</h3>
+        <p class="org"><a href="https://www.nisum.com/" target="_blank" rel="noopener">Nisum</a></p>
+        <p class="note">First cargo loaded: writing production code and learning what it takes for software to actually ship to real users.</p>
+      </div>
+    </div>
+
+    <p class="port-stop-name"><b>Port 2 of 6</b> · Dallas, Texas — Re-routed to Data</p>
+    <div class="port" data-port="utd">
+      <div class="buoy"><span class="dot"></span></div>
+      <div class="port-card">
+        <div class="port-code"><span>UT DALLAS · 2018–2020</span></div>
+        <h3>M.S., Business Analytics</h3>
+        <p class="org"><a href="https://www.utdallas.edu/" target="_blank" rel="noopener">University of Texas at Dallas</a></p>
+        <p class="note">Changed course from software to the data side of the business — statistics, analytics, and the start of a long-haul interest in turning numbers into decisions.</p>
+      </div>
+    </div>
+
+    <p class="port-stop-name"><b>Port 3 of 6</b> · Maersk — Berth 1</p>
+    <div class="port" data-port="maersk-1">
+      <div class="buoy"><span class="dot"></span></div>
+      <div class="port-card">
+        <div class="port-code"><span>MAEU · 2020–2021</span></div>
+        <h3><span class="logo-chip maersk"><img src="assets/2maersk.svg" alt="" aria-hidden="true" onerror="this.style.display='none'"></span>Data Analyst</h3>
+        <p class="org"><a href="https://www.maersk.com/" target="_blank" rel="noopener">Maersk</a></p>
+        <p class="note">First berth at a 100+ year old shipping company — reporting, ad-hoc analysis, and learning how global supply chains actually run on data.</p>
+      </div>
+    </div>
+
+    <p class="port-stop-name"><b>Port 4 of 6</b> · Maersk — Berth 2</p>
+    <div class="port" data-port="maersk-2">
+      <div class="buoy"><span class="dot"></span></div>
+      <div class="port-card">
+        <div class="port-code"><span>MAEU · 2021–2022</span></div>
+        <h3><span class="logo-chip maersk"><img src="assets/2maersk.svg" alt="" aria-hidden="true" onerror="this.style.display='none'"></span>Data Analyst / Engineer</h3>
+        <p class="org"><a href="https://www.maersk.com/" target="_blank" rel="noopener">Maersk</a></p>
+        <p class="note">Moved from reading the data to building the pipelines that produce it — Azure, Databricks, and the first automations that stuck.</p>
+      </div>
+    </div>
+
+    <p class="port-stop-name"><b>Port 5 of 6</b> · Maersk — Berth 3</p>
+    <div class="port" data-port="maersk-3">
+      <div class="buoy"><span class="dot"></span></div>
+      <div class="port-card">
+        <div class="port-code"><span>MAEU · 2022–Present <span class="stamp">Current</span></span></div>
+        <h3><span class="logo-chip maersk"><img src="assets/2maersk.svg" alt="" aria-hidden="true" onerror="this.style.display='none'"></span>Senior Analytics Engineer</h3>
+        <p class="org"><a href="https://www.maersk.com/" target="_blank" rel="noopener">Maersk</a></p>
+        <p class="note">Now running point on the systems behind operational decisions — a KPI platform used by 300+ colleagues, and automation saving $100K+ and 400+ hours a year. The cargo is just ahead.</p>
+      </div>
+    </div>
+
+    <p class="port-stop-name"><b>Port 6 of 6</b> · Ahead</p>
+    <div class="port" data-port="ahead">
+      <div class="buoy"><span class="dot"></span></div>
+      <div class="port-card">
+        <div class="port-code"><span>NEXT LEG</span></div>
+        <h3>Open to the next route</h3>
+        <p class="org">Senior data / analytics engineering roles &amp; consulting</p>
+        <p class="note">This is where the route is heading next — happy to talk about what that could look like.</p>
+      </div>
+    </div>
+  </section>
+
+  <p class="leg-transition reveal">Arriving at the Maersk terminal</p>
+
+  <section id="cargo" data-leg="Cargo">
+    <div class="chapter chapter-cargo">
+      <div class="chapter-glow" aria-hidden="true"></div>
+      <div class="chapter-inner reveal">
+        <h2>The Manifest<br>of Work</h2>
+        <p class="chapter-sub">Everything built at Maersk, stacked on the dock by category. Open a
+          container for the real story — the problem, the build, and what changed.</p>
+        <div class="tally" id="cargo-tally"></div>
+      </div>
+    </div>
+    <div id="cargo-bays"></div>
+  </section>
+
+  <p class="leg-transition reveal">The storm hits — North America, mid-transit</p>
+
+  <section id="storm" data-leg="Storm">
+    <div class="chapter chapter-storm">
+      <div class="chapter-glow" aria-hidden="true"></div>
+      <div class="chapter-inner reveal">
+        <h2>When a Shipment<br>Hits Trouble</h2>
+        <p class="chapter-sub">The one piece of automation that changed how the team worked — a
+          rule-based notifier that now saves an estimated <strong>$100K+ a year</strong> and
+          <strong>400+ manual hours a year</strong> across North America by catching exceptions
+          before they become fines, delays, or angry calls.</p>
+      </div>
+    </div>
+    <div class="storm-card reveal">
+      <div class="storm-compare">
+        <div class="storm-col storm-before" aria-hidden="true">
+          <p class="sc-label">Without the notifier</p>
+          <ul class="sc-list">
+            <li>Exception goes unnoticed until the truck doesn't show</li>
+            <li>Customer finds out the hard way, then calls support — angry</li>
+            <li>Port delay fee or fine, discovered after the fact</li>
+          </ul>
+        </div>
+        <div class="storm-col storm-after">
+          <p class="sc-label">With the notifier</p>
+          <div class="storm-route">
+            <span class="node ship">NA-4471</span>
+            <span class="arrow">→</span>
+            <span class="node">Customs hold</span>
+            <span class="arrow">→</span>
+            <span class="node">Port of entry</span>
+          </div>
+          <div class="storm-status" aria-live="polite">
+            <div class="storm-banner idle show" id="storm-banner">Shipment approaching port. All systems nominal. Press run to simulate an incoming exception.</div>
+          </div>
+          <div class="storm-counters" id="storm-counters" aria-live="polite" hidden>
+            <div class="c"><div class="num" id="num-savings">$0</div><div class="lbl">Saved / year, NA</div></div>
+            <div class="c"><div class="num" id="num-hours">0</div><div class="lbl">Manual hours avoided / year</div></div>
+          </div>
+          <div class="storm-actions">
+            <button class="btn small" id="storm-run">Run simulation</button>
+            <button class="btn small ghost" id="storm-reset" hidden>Run again</button>
+          </div>
+        </div>
+      </div>
+      <p class="storm-caption">Real, measured outcome of the Exception Notifier automation across North America — not a projection.</p>
+    </div>
+  </section>
+
+  <p class="leg-transition reveal">Pulling back to the control tower</p>
+
+  <section id="tower" data-leg="Control tower">
+    <div class="chapter chapter-tower">
+      <div class="chapter-glow" aria-hidden="true"></div>
+      <div class="chapter-inner reveal">
+        <h2>Control Tower</h2>
+        <p class="chapter-sub">The flagship build: the CX Team Performance Platform, watching every
+          shipment by pulling case data and telephony metrics from across North America into one
+          governed KPI layer.</p>
+      </div>
+    </div>
+    <div class="tower-wrap reveal">
+      <div class="tower-flow">
+        <div class="tf-box"><b>Salesforce</b>Case data</div>
+        <span class="tf-arrow">→</span>
+        <div class="tf-box"><b>Cisco Webex CC</b>Telephony metrics</div>
+        <span class="tf-arrow">→</span>
+        <div class="tf-box"><b>ADLS + Databricks</b>Curated pipelines</div>
+        <span class="tf-arrow">→</span>
+        <div class="tf-box"><b>SQL KPI layer</b>Standardized metrics</div>
+        <span class="tf-arrow">→</span>
+        <div class="tf-box"><b>Power BI</b>Daily rollups</div>
+      </div>
+      <div class="tower-stats">
+        <div class="stat-tile"><div class="num">300+</div><div class="lbl">Colleagues &amp; leadership served</div></div>
+        <div class="stat-tile"><div class="num">1</div><div class="lbl">Single source of truth</div></div>
+        <div class="stat-tile"><div class="num">3</div><div class="lbl">Rollup levels — individual → manager → leadership</div></div>
+      </div>
+    </div>
+  </section>
+
+  <p class="leg-transition reveal">Ship’s manifest of capabilities</p>
+
+  <section id="skills-sec" data-leg="Skills">
+    <div class="sec-head reveal">
+      <h2>What I Build With</h2>
+    </div>
+    <div class="skills-wrap" id="skills-wrap"></div>
+  </section>
+
+  <section id="delivery" data-leg="Delivery">
+    <div class="chapter chapter-delivery">
+      <div class="chapter-glow" aria-hidden="true"></div>
+      <div class="chapter-inner reveal" style="text-align:center; max-width:680px">
+        <h2>Delivered</h2>
+        <p class="chapter-sub" style="margin:0 auto">The container has reached its final port.
+          Open the doors.</p>
+      </div>
+    </div>
+    <div class="delivery-wrap">
+      <button class="delivery-crate reveal" id="delivery-crate" aria-expanded="false" aria-label="Open the delivery container to reveal contact details" style="border:0;background:none;padding:0;cursor:pointer;display:block">
+        <span class="d-door l" aria-hidden="true"></span>
+        <span class="d-door r" aria-hidden="true"></span>
+        <span class="delivery-inside">Tap to open</span>
+      </button>
+      <div class="contact-grid reveal" id="contact-grid" hidden>
+        <a class="btn ghost" href="https://github.com/pratheekdata" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/saipratheekbanda" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn ghost" href="mailto:saipratheek.banda@gmail.com">Email</a>
+        <a class="btn" href="index.html#contact">Full contact form</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<section id="manifest">
+  <h2>Manifest — plain list</h2>
+  <p class="sub">Same route, no ship or animation. For anyone short on time.</p>
+
+  <h3>Route</h3>
+  <ol>
+    <li><b>B.Tech, Computer Science Engineering</b> — MGIT, Hyderabad <span class="when">· 2017</span></li>
+    <li><b>Associate Software Engineer</b> — Nisum <span class="when">· 2017–2018</span></li>
+    <li><b>M.S., Business Analytics</b> — University of Texas at Dallas <span class="when">· 2018–2020</span></li>
+    <li><b>Data Analyst</b> — Maersk <span class="when">· 2020–2021</span></li>
+    <li><b>Data Analyst / Engineer</b> — Maersk <span class="when">· 2021–2022</span></li>
+    <li><b>Senior Analytics Engineer</b> — Maersk <span class="when">· 2022–Present</span></li>
+  </ol>
+
+  <h3>Cargo — 14 projects</h3>
+  <ol id="manifest-projects"></ol>
+
+  <h3>Equipment locker</h3>
+  <div id="manifest-skills"></div>
+
+  <h3>Contact</h3>
+  <p>
+    <a href="https://github.com/pratheekdata" target="_blank" rel="noopener">GitHub</a> ·
+    <a href="https://www.linkedin.com/in/saipratheekbanda" target="_blank" rel="noopener">LinkedIn</a> ·
+    <a href="mailto:saipratheek.banda@gmail.com">Email</a> ·
+    <a href="resume.html">Résumé</a> ·
+    <a href="projects.html">Full projects page</a>
+  </p>
+  <a class="back" href="#journey">↑ Back to the journey</a>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <small>© <span id="year"></span> Sai Pratheek Banda • <a href="index.html">saipratheekbanda.com</a></small>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal">
+    <span class="door l" aria-hidden="true"></span>
+    <span class="door r" aria-hidden="true"></span>
+    <div class="modal-head">
+      <button class="modal-close" id="modal-close" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-kicker"><span class="pill" id="modal-cat"></span><span id="modal-id"></span></div>
+      <h3 id="modal-title"></h3>
+      <p class="summary" id="modal-summary"></p>
+
+      <div class="beat"><p class="b-k">The problem</p><p id="modal-problem"></p></div>
+      <div class="beat"><p class="b-k">What I built</p><p id="modal-build"></p></div>
+      <div class="beat"><p class="b-k">What changed</p><p id="modal-change"></p></div>
+
+      <div class="modal-outcomes" id="modal-outcomes"></div>
+      <div class="modal-stack" id="modal-stack"></div>
+      <p class="modal-note" id="modal-note"></p>
+    </div>
+  </div>
+</div>
+
+<script src="journey.js"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
