@@ -519,6 +519,17 @@ html { overflow-x: hidden; }
   font-weight: 500;
 }
 
+/* ===== Journey teaser ===== */
+.journey-teaser {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+.journey-teaser h2 { margin: 0 0 .35rem; font-size: 1.3rem; }
+.journey-teaser p { margin: 0; color: var(--muted); max-width: 42ch; }
+
 /* ===== Skill domain cards ===== */
 #skills { margin: 1.25rem 0 2rem; }
 #skills h2 { margin-bottom: .25rem; }
