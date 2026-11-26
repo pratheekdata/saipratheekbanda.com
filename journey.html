@@ -72,80 +72,100 @@
 
   <section id="journey" data-leg="Route">
     <h2 class="visually-hidden">The route: career timeline</h2>
-    <div class="lane-rail" aria-hidden="true"></div>
-
-    <p class="port-stop-name" style="padding-top:.6rem"><b>Port 1 of 6</b> · Hyderabad, India — Origin Port</p>
-    <div class="port" data-port="hyd-btech">
-      <div class="buoy"><span class="dot"></span></div>
-      <div class="port-card">
-        <div class="port-code"><span>MGIT · 2017</span></div>
-        <h3>B.Tech, Computer Science Engineering</h3>
-        <p class="org"><a href="https://mgit.ac.in/" target="_blank" rel="noopener">Maturi Venkata Subba Rao (MGIT)</a></p>
-        <p class="note">Where the manifest started — four years learning how systems are actually built, long before any of it touched a shipping company.</p>
+    <div class="port-switcher">
+      <div class="route-map" role="tablist" aria-label="Jump to a career stop">
+        <button class="route-stop" role="tab" id="port-tab-0" aria-controls="port-panel-0" aria-selected="true">
+          <span class="rs-dot" aria-hidden="true"></span><span class="rs-label">Hyderabad</span>
+        </button>
+        <button class="route-stop" role="tab" id="port-tab-1" aria-controls="port-panel-1" aria-selected="false">
+          <span class="rs-dot" aria-hidden="true"></span><span class="rs-label">Dallas</span>
+        </button>
+        <button class="route-stop" role="tab" id="port-tab-2" aria-controls="port-panel-2" aria-selected="false">
+          <span class="rs-dot" aria-hidden="true"></span><span class="rs-label">Berth 1</span>
+        </button>
+        <button class="route-stop" role="tab" id="port-tab-3" aria-controls="port-panel-3" aria-selected="false">
+          <span class="rs-dot" aria-hidden="true"></span><span class="rs-label">Berth 2</span>
+        </button>
+        <button class="route-stop" role="tab" id="port-tab-4" aria-controls="port-panel-4" aria-selected="false">
+          <span class="rs-dot" aria-hidden="true"></span><span class="rs-label">Berth 3</span>
+        </button>
+        <button class="route-stop" role="tab" id="port-tab-5" aria-controls="port-panel-5" aria-selected="false">
+          <span class="rs-dot" aria-hidden="true"></span><span class="rs-label">Ahead</span>
+        </button>
       </div>
-    </div>
-    <div class="port" data-port="hyd-nisum">
-      <div class="buoy"><span class="dot"></span></div>
-      <div class="port-card">
-        <div class="port-code"><span>NISUM · 2017–2018</span></div>
-        <h3><span class="logo-chip"><img src="assets/1nisum.svg" alt="" aria-hidden="true" onerror="this.style.display='none'"></span>Associate Software Engineer</h3>
-        <p class="org"><a href="https://www.nisum.com/" target="_blank" rel="noopener">Nisum</a></p>
-        <p class="note">First cargo loaded: writing production code and learning what it takes for software to actually ship to real users.</p>
-      </div>
-    </div>
 
-    <p class="port-stop-name"><b>Port 2 of 6</b> · Dallas, Texas — Re-routed to Data</p>
-    <div class="port" data-port="utd">
-      <div class="buoy"><span class="dot"></span></div>
-      <div class="port-card">
-        <div class="port-code"><span>UT DALLAS · 2018–2020</span></div>
-        <h3>M.S., Business Analytics</h3>
-        <p class="org"><a href="https://www.utdallas.edu/" target="_blank" rel="noopener">University of Texas at Dallas</a></p>
-        <p class="note">Changed course from software to the data side of the business — statistics, analytics, and the start of a long-haul interest in turning numbers into decisions.</p>
-      </div>
-    </div>
+      <div class="port-panels">
+        <div class="port-panel" id="port-panel-0" role="tabpanel" aria-labelledby="port-tab-0">
+          <p class="port-stop-name"><b>Port 1 of 6</b> · Hyderabad, India — Origin Port</p>
+          <div class="port-card">
+            <div class="port-code"><span>MGIT · 2017</span></div>
+            <h3>B.Tech, Computer Science Engineering</h3>
+            <p class="org"><a href="https://mgit.ac.in/" target="_blank" rel="noopener">Mahatma Gandhi Institute of Technology (MGIT)</a></p>
+            <p class="note">Where the manifest started — four years learning how systems are actually built, long before any of it touched a shipping company.</p>
+          </div>
+          <div class="port-card">
+            <div class="port-code"><span>NISUM · 2017–2018</span></div>
+            <h3><span class="logo-chip"><img src="assets/1nisum.svg" alt="" aria-hidden="true" onerror="this.style.display='none'"></span>Associate Software Engineer</h3>
+            <p class="org"><a href="https://www.nisum.com/" target="_blank" rel="noopener">Nisum</a></p>
+            <p class="note">First cargo loaded: writing production code and learning what it takes for software to actually ship to real users.</p>
+          </div>
+        </div>
 
-    <p class="port-stop-name"><b>Port 3 of 6</b> · Maersk — Berth 1</p>
-    <div class="port" data-port="maersk-1">
-      <div class="buoy"><span class="dot"></span></div>
-      <div class="port-card">
-        <div class="port-code"><span>MAEU · 2020–2021</span></div>
-        <h3><span class="logo-chip maersk"><img src="assets/2maersk.svg" alt="" aria-hidden="true" onerror="this.style.display='none'"></span>Data Analyst</h3>
-        <p class="org"><a href="https://www.maersk.com/" target="_blank" rel="noopener">Maersk</a></p>
-        <p class="note">First berth at a 100+ year old shipping company — reporting, ad-hoc analysis, and learning how global supply chains actually run on data.</p>
-      </div>
-    </div>
+        <div class="port-panel" id="port-panel-1" role="tabpanel" aria-labelledby="port-tab-1" hidden>
+          <p class="port-stop-name"><b>Port 2 of 6</b> · Dallas, Texas — Re-routed to Data</p>
+          <div class="port-card">
+            <div class="port-code"><span>UT DALLAS · 2018–2020</span></div>
+            <h3>M.S., Business Analytics</h3>
+            <p class="org"><a href="https://www.utdallas.edu/" target="_blank" rel="noopener">University of Texas at Dallas</a></p>
+            <p class="note">Changed course from software to the data side of the business — statistics, analytics, and the start of a long-haul interest in turning numbers into decisions.</p>
+          </div>
+        </div>
 
-    <p class="port-stop-name"><b>Port 4 of 6</b> · Maersk — Berth 2</p>
-    <div class="port" data-port="maersk-2">
-      <div class="buoy"><span class="dot"></span></div>
-      <div class="port-card">
-        <div class="port-code"><span>MAEU · 2021–2022</span></div>
-        <h3><span class="logo-chip maersk"><img src="assets/2maersk.svg" alt="" aria-hidden="true" onerror="this.style.display='none'"></span>Data Analyst / Engineer</h3>
-        <p class="org"><a href="https://www.maersk.com/" target="_blank" rel="noopener">Maersk</a></p>
-        <p class="note">Moved from reading the data to building the pipelines that produce it — Azure, Databricks, and the first automations that stuck.</p>
-      </div>
-    </div>
+        <div class="port-panel" id="port-panel-2" role="tabpanel" aria-labelledby="port-tab-2" hidden>
+          <p class="port-stop-name"><b>Port 3 of 6</b> · Maersk — Berth 1</p>
+          <div class="port-card">
+            <div class="port-code"><span>MAEU · 2020–2021</span></div>
+            <h3><span class="logo-chip maersk"><img src="assets/2maersk.svg" alt="" aria-hidden="true" onerror="this.style.display='none'"></span>Data Analyst</h3>
+            <p class="org"><a href="https://www.maersk.com/" target="_blank" rel="noopener">Maersk</a></p>
+            <p class="note">First berth at a 100+ year old shipping company — reporting, ad-hoc analysis, and learning how global supply chains actually run on data.</p>
+          </div>
+        </div>
 
-    <p class="port-stop-name"><b>Port 5 of 6</b> · Maersk — Berth 3</p>
-    <div class="port" data-port="maersk-3">
-      <div class="buoy"><span class="dot"></span></div>
-      <div class="port-card">
-        <div class="port-code"><span>MAEU · 2022–Present <span class="stamp">Current</span></span></div>
-        <h3><span class="logo-chip maersk"><img src="assets/2maersk.svg" alt="" aria-hidden="true" onerror="this.style.display='none'"></span>Senior Analytics Engineer</h3>
-        <p class="org"><a href="https://www.maersk.com/" target="_blank" rel="noopener">Maersk</a></p>
-        <p class="note">Now running point on the systems behind operational decisions — a KPI platform used by 300+ colleagues, and automation saving $100K+ and 400+ hours a year. The cargo is just ahead.</p>
-      </div>
-    </div>
+        <div class="port-panel" id="port-panel-3" role="tabpanel" aria-labelledby="port-tab-3" hidden>
+          <p class="port-stop-name"><b>Port 4 of 6</b> · Maersk — Berth 2</p>
+          <div class="port-card">
+            <div class="port-code"><span>MAEU · 2021–2022</span></div>
+            <h3><span class="logo-chip maersk"><img src="assets/2maersk.svg" alt="" aria-hidden="true" onerror="this.style.display='none'"></span>Data Analyst / Engineer</h3>
+            <p class="org"><a href="https://www.maersk.com/" target="_blank" rel="noopener">Maersk</a></p>
+            <p class="note">Moved from reading the data to building the pipelines that produce it — Azure, Databricks, and the first automations that stuck.</p>
+          </div>
+        </div>
 
-    <p class="port-stop-name"><b>Port 6 of 6</b> · Ahead</p>
-    <div class="port" data-port="ahead">
-      <div class="buoy"><span class="dot"></span></div>
-      <div class="port-card">
-        <div class="port-code"><span>NEXT LEG</span></div>
-        <h3>Open to the next route</h3>
-        <p class="org">Senior data / analytics engineering roles &amp; consulting</p>
-        <p class="note">This is where the route is heading next — happy to talk about what that could look like.</p>
+        <div class="port-panel" id="port-panel-4" role="tabpanel" aria-labelledby="port-tab-4" hidden>
+          <p class="port-stop-name"><b>Port 5 of 6</b> · Maersk — Berth 3</p>
+          <div class="port-card">
+            <div class="port-code"><span>MAEU · 2022–Present <span class="stamp">Current</span></span></div>
+            <h3><span class="logo-chip maersk"><img src="assets/2maersk.svg" alt="" aria-hidden="true" onerror="this.style.display='none'"></span>Senior Analytics Engineer</h3>
+            <p class="org"><a href="https://www.maersk.com/" target="_blank" rel="noopener">Maersk</a></p>
+            <p class="note">Now running point on the systems behind operational decisions — a KPI platform used by 300+ colleagues, and automation saving $100K+ and 400+ hours a year. The cargo is just ahead.</p>
+          </div>
+        </div>
+
+        <div class="port-panel" id="port-panel-5" role="tabpanel" aria-labelledby="port-tab-5" hidden>
+          <p class="port-stop-name"><b>Port 6 of 6</b> · Ahead</p>
+          <div class="port-card">
+            <div class="port-code"><span>NEXT LEG</span></div>
+            <h3>Open to the next route</h3>
+            <p class="org">Senior data / analytics engineering roles &amp; consulting</p>
+            <p class="note">This is where the route is heading next — happy to talk about what that could look like.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="port-switch-actions">
+        <button class="btn small ghost" id="port-prev" aria-label="Previous port">← Prev</button>
+        <span class="port-counter" id="port-counter">1 / 6</span>
+        <button class="btn small ghost" id="port-next" aria-label="Next port">Next →</button>
       </div>
     </div>
   </section>

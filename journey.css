@@ -201,45 +201,47 @@ section[data-leg]{scroll-margin-top:3.5rem}
 @keyframes nudge{ 0%,100%{transform:translateY(0)} 50%{transform:translateY(4px)} }
 @media (prefers-reduced-motion: reduce){ .scrollcue::after{animation:none} }
 
-/* ---------- journey ---------- */
-#journey{ position:relative; padding:2rem 0 2rem }
-.lane-rail{
-  position:absolute; top:0; bottom:0; left:calc(1.5rem + 11px);
-  width:2px; background:linear-gradient(to bottom, transparent, var(--brine) 4%, var(--brine) 92%, transparent);
-  opacity:.55;
-}
-@media (min-width:640px){ .lane-rail{ left:calc(50% - 360px + 11px) } }
+/* ---------- journey: single-screen port switcher ---------- */
+#journey{ padding:3rem 0 2rem }
+.port-switcher{ max-width:720px; margin:0 auto; padding:0 1.5rem }
 
-.port{
-  position:relative;
-  display:flex; gap:1.1rem; align-items:flex-start;
-  padding:2.4rem 0;
-  opacity:.3; transform:translateY(14px);
-  transition:opacity .5s ease, transform .5s ease;
+.route-map{
+  position:relative; display:flex; justify-content:space-between; gap:.2rem;
+  margin:0 0 1.6rem; padding:1.4rem .25rem .25rem;
 }
-.port.is-active, .port.is-seen{ opacity:1; transform:translateY(0) }
-@media (prefers-reduced-motion: reduce){ .port{opacity:1 !important; transform:none !important; transition:none} }
-
-.port .buoy{ flex:0 0 auto; width:24px; height:24px; margin-top:.3rem; position:relative; z-index:2; }
-.port .buoy .dot{
-  position:absolute; inset:5px; border-radius:50%;
+.route-map::before{
+  content:""; position:absolute; left:1.4rem; right:1.4rem; top:1.6rem; height:2px;
+  background:var(--line); z-index:0;
+}
+.route-stop{
+  all:unset; cursor:pointer; box-sizing:border-box;
+  display:flex; flex-direction:column; align-items:center; gap:.5rem;
+  position:relative; z-index:1; flex:1 1 0; min-width:0; min-height:44px; padding:.3rem .2rem;
+}
+.rs-dot{
+  width:14px; height:14px; border-radius:50%; flex:0 0 auto;
   background:var(--ink-2); border:2px solid var(--brine);
-  transition:background .3s ease, border-color .3s ease, box-shadow .3s ease;
+  transition:background .2s ease, border-color .2s ease, box-shadow .2s ease;
 }
-.port.is-active .buoy .dot, .port.is-seen .buoy .dot{
-  background:var(--signal); border-color:var(--signal);
-  box-shadow:0 0 0 5px rgba(232,135,58,0.16);
+.route-stop[aria-selected="true"] .rs-dot{
+  background:var(--signal); border-color:var(--signal); box-shadow:0 0 0 5px rgba(232,135,58,0.16);
 }
+.rs-label{
+  font-family:var(--font-mono); font-size:.72rem; letter-spacing:.02em; text-transform:uppercase;
+  color:var(--dim); white-space:nowrap; text-align:center; transition:color .2s ease;
+}
+.route-stop[aria-selected="true"] .rs-label,
+.route-stop:hover .rs-label, .route-stop:focus-visible .rs-label{ color:var(--text) }
+@media (max-width:560px){ .rs-label{ display:none } }
+
+.port-panel .port-card + .port-card{ margin-top:1rem }
+
+.port-switch-actions{ display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-top:1.6rem }
+.port-counter{ font-family:var(--font-mono); font-size:.76rem; color:var(--dim) }
 
 .port-card{
   background:var(--ink-2); border:1px solid var(--line); border-radius:2px;
-  padding:1.1rem 1.3rem 1.3rem; flex:1 1 auto; min-width:0;
-  position:relative;
-}
-.port-card::before{
-  content:""; position:absolute; left:-9px; top:1.3rem; width:0; height:0;
-  border-top:7px solid transparent; border-bottom:7px solid transparent;
-  border-right:9px solid var(--ink-2);
+  padding:1.1rem 1.3rem 1.3rem;
 }
 .port-code{
   font-family:var(--font-mono); font-size:.78rem; letter-spacing:.06em; color:var(--brine);
@@ -258,7 +260,7 @@ section[data-leg]{scroll-margin-top:3.5rem}
 .port-card p.note{ margin:0; color:var(--text); font-size:.96rem }
 .port-stop-name{
   font-family:var(--font-mono); font-size:.76rem; letter-spacing:.14em; text-transform:uppercase;
-  color:var(--dim); margin:0 0 1.1rem; padding-left:35px;
+  color:var(--dim); margin:0 0 1.1rem;
 }
 .port-stop-name b{ color:var(--text); font-weight:600; letter-spacing:.02em }
 .logo-chip{ display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px; border-radius:2px; overflow:hidden; background:#fff; flex:0 0 auto}

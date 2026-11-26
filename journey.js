@@ -299,37 +299,39 @@
     document.querySelectorAll('.reveal').forEach(function(elx){ elx.classList.add('is-seen'); });
   }
 
-  // ========== journey ports (fine-grained) ==========
-  var journey = document.getElementById('journey');
-  var ports = Array.prototype.slice.call(document.querySelectorAll('.port'));
+  // ========== journey: single-screen port switcher ==========
   var tracker = document.getElementById('tracker');
   var trPort = document.getElementById('tr-port');
   var trFill = document.getElementById('tr-fill');
   var trPct = document.getElementById('tr-pct');
 
-  var portNames = {
-    'hyd-btech': 'Hyderabad · B.Tech', 'hyd-nisum': 'Hyderabad · Nisum', 'utd': 'Dallas · M.S.',
-    'maersk-1': 'Maersk · Berth 1', 'maersk-2': 'Maersk · Berth 2', 'maersk-3': 'Maersk · Berth 3', 'ahead': 'Next leg'
-  };
-  var seenPorts = new Set();
+  var portPanels = Array.prototype.slice.call(document.querySelectorAll('.port-panel'));
+  var portTabs = Array.prototype.slice.call(document.querySelectorAll('.route-stop'));
+  var portPrevBtn = document.getElementById('port-prev');
+  var portNextBtn = document.getElementById('port-next');
+  var portCounterEl = document.getElementById('port-counter');
+  var portPlaceNames = ['Hyderabad', 'Dallas', 'Maersk · Berth 1', 'Maersk · Berth 2', 'Maersk · Berth 3', 'Next leg'];
+  var currentPortIndex = 0;
 
-  if ('IntersectionObserver' in window) {
-    var centerObserver = new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        var id = entry.target.getAttribute('data-port');
-        if (entry.isIntersecting) {
-          seenPorts.add(id);
-          entry.target.classList.add('is-active');
-        } else {
-          entry.target.classList.remove('is-active');
-        }
-        if (seenPorts.has(id)) entry.target.classList.add('is-seen');
-      });
-    }, { rootMargin: '-48% 0px -48% 0px', threshold: 0 });
-    ports.forEach(function(p){ centerObserver.observe(p); });
-  } else {
-    ports.forEach(function(p){ p.classList.add('is-seen'); });
+  function showPort(i){
+    currentPortIndex = Math.max(0, Math.min(portPanels.length - 1, i));
+    portPanels.forEach(function(p, idx){ p.hidden = idx !== currentPortIndex; });
+    portTabs.forEach(function(t, idx){ t.setAttribute('aria-selected', idx === currentPortIndex ? 'true' : 'false'); });
+    if (portCounterEl) portCounterEl.textContent = (currentPortIndex + 1) + ' / ' + portPanels.length;
+    if (portPrevBtn) portPrevBtn.disabled = currentPortIndex === 0;
+    if (portNextBtn) portNextBtn.disabled = currentPortIndex === portPanels.length - 1;
+    if (currentLeg === 'Route') trPort.textContent = portPlaceNames[currentPortIndex];
   }
+  portTabs.forEach(function(tab, idx){
+    tab.addEventListener('click', function(){ showPort(idx); tab.focus(); });
+    tab.addEventListener('keydown', function(e){
+      if (e.key === 'ArrowRight') { e.preventDefault(); var n = Math.min(portTabs.length - 1, idx + 1); showPort(n); portTabs[n].focus(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); var p = Math.max(0, idx - 1); showPort(p); portTabs[p].focus(); }
+    });
+  });
+  if (portPrevBtn) portPrevBtn.addEventListener('click', function(){ showPort(currentPortIndex - 1); });
+  if (portNextBtn) portNextBtn.addEventListener('click', function(){ showPort(currentPortIndex + 1); });
+  showPort(0);
 
   // ========== page-level "leg" tracking + tracker visibility ==========
   var legSections = Array.prototype.slice.call(document.querySelectorAll('[data-leg]'));
@@ -339,9 +341,7 @@
       entries.forEach(function(entry){
         if (entry.isIntersecting) {
           currentLeg = entry.target.getAttribute('data-leg');
-          trPort.textContent = currentLeg;
-          var curPort = document.querySelector('.port.is-active');
-          if (currentLeg === 'Route' && curPort) trPort.textContent = portNames[curPort.getAttribute('data-port')] || currentLeg;
+          trPort.textContent = (currentLeg === 'Route') ? portPlaceNames[currentPortIndex] : currentLeg;
         }
       });
     }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
