@@ -310,7 +310,7 @@
   var portPrevBtn = document.getElementById('port-prev');
   var portNextBtn = document.getElementById('port-next');
   var portCounterEl = document.getElementById('port-counter');
-  var portPlaceNames = ['Hyderabad', 'Dallas', 'Maersk · Berth 1', 'Maersk · Berth 2', 'Maersk · Berth 3', 'Next leg'];
+  var portPlaceNames = ['B.Tech · MGIT', 'M.S. · UT Dallas', 'Data Analyst · Maersk', 'Data Engineer · Maersk', 'Sr. Analytics Engineer · Maersk', 'Next leg'];
   var currentPortIndex = 0;
 
   function showPort(i){
