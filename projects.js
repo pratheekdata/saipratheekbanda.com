@@ -246,24 +246,50 @@ const projectsData = {
   <h3>Challenge I liked/hated</h3>
   <p><strong>Liked:</strong> The challenge of automating a complex, human-driven process. <strong>Hated:</strong> Accounting for multiple regional exceptions and adapting logic accordingly.</p>
 </section>`
-}
+},
+  {
+    id: "cx-intelligence-platform",
+    name: "CX Intelligence Platform",
+    summary: "A self-built workspace of AI-assisted (\"vibe coded\") internal apps for the CX organization — KPI feedback, initiative tracking, customer mapping, and retention-risk signals in one place.",
+    outcomes: ["5 apps shipped and live", "Replaced manual Power App mapping", "Single connected CX workspace"],
+    stack: ["AI-assisted (\"vibe coded\") development", "Internal web apps"],
+    details: `
+<section class="proj-detail">
+  <h3>Business Overview</h3>
+  <ul class="bullets">
+    <li><strong>Situation:</strong> CX teams across North America tracked KPI feedback, tactical initiatives, customer-to-org mapping, and retention risk across scattered spreadsheets and a manual Power App process, with no single connected place to work from.</li>
+    <li><strong>Task:</strong> Build and ship a workspace of purpose-built apps covering the recurring operational gaps the team kept running into, moving fast as a single builder using AI-assisted development.</li>
+    <li><strong>Action:</strong> Designed and shipped a workspace of five live apps, including <strong>Performance Feedback</strong> (KPI-linked comments tied to operating model meetings, with full review history per metric), <strong>CX TIP</strong> (tactical initiatives tracked from open to closed with clear ownership), <strong>Voice of the Customer &amp; Retention Risk</strong> (customer sentiment, retention risk, and churn/downtrade signals), and <strong>NAM CX Mapping</strong> (consolidated customer-to-org mapping, replacing a manual Power App process).</li>
+    <li><strong>Result:</strong> Five apps live and in active day-to-day use across the CX organization, replacing manual spreadsheet and Power App workflows with one connected workspace — built and shipped solo using AI-assisted ("vibe coded") development.</li>
+  </ul>
+
+  <h3>Technical Overview</h3>
+  <div class="tagrow"><span>AI-assisted development</span><span>Internal web apps</span></div>
+
+  <h3>What I had to learn</h3>
+  <p>Scoping a workspace of connected apps so each one could ship on its own while staying consistent with the others.</p>
+
+  <h3>Challenge I liked/hated</h3>
+  <p><strong>Liked:</strong> Shipping a full workspace of real, actively-used tools solo by leaning on AI-assisted development to move fast.</p>
+</section>`
+  }
 ],
 
   "Machine Learning and AI": [
     {
       id: "customer-temperature",
-      name: "Customer Temperature (Daily CX Insights)",
-      summary: "Daily CX feedback app with topic clustering over free-text to surface themes and trends.",
-      outcomes: ["Proactive risk spotting","Theme-level rollups"],
+      name: "Voice of the Customer & Retention Risk",
+      summary: "Daily CX sentiment, retention-risk, and churn/downtrade signals surfaced from frontline feedback via topic clustering — now part of the CX Intelligence Platform workspace.",
+      outcomes: ["Proactive risk spotting","Theme-level rollups","Retention-risk visibility"],
       stack: ["App (feedback capture)","Topic clustering","Analytics"],
       details: `
 <section class="proj-detail">
   <h3>Business Overview</h3>
   <ul class="bullets">
-    <li><strong>Situation:</strong> Leadership needed a daily read on “customer temperature” from frontline CX colleagues.</li>
-    <li><strong>Task:</strong> Capture daily feedback/comments and analyze trends to proactively spot risks and highlights.</li>
-    <li><strong>Action:</strong> Built an app to collect daily feedback; analyzed time trends and used <strong>topic clustering</strong> on free-text to surface themes (“what’s going well” / “issues”).</li>
-    <li><strong>Result:</strong> A year-round journey view for leadership/managers, plus theme rollups that remove the need to read every comment.</li>
+    <li><strong>Situation:</strong> Leadership needed a daily read on customer sentiment, retention risk, and the reasons behind churn and downtrading from frontline CX colleagues.</li>
+    <li><strong>Task:</strong> Capture daily feedback/comments and analyze trends to proactively spot retention risks and highlights.</li>
+    <li><strong>Action:</strong> Built an app to collect daily feedback; analyzed time trends and used <strong>topic clustering</strong> on free-text to surface themes (“what’s going well” / “issues”) and retention-risk signals.</li>
+    <li><strong>Result:</strong> A year-round journey view for leadership/managers, plus theme rollups that remove the need to read every comment. Now one of five apps in the <strong>CX Intelligence Platform</strong> workspace, renamed Voice of the Customer &amp; Retention Risk to reflect its expanded scope.</li>
   </ul>
 
   <h3>Technical Overview</h3>

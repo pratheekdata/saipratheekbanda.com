@@ -112,15 +112,27 @@
       stack:["Python","Workday integration","Hierarchy logic","Delta Lake","Data validation"]
     },
     {
+      id:"cx-intelligence-platform", category:"Automation & Data Apps",
+      name:"CX Intelligence Platform",
+      summary:"A self-built workspace of AI-assisted (\"vibe coded\") internal apps for the CX organization — KPI feedback, initiative tracking, customer mapping, and retention-risk signals in one place.",
+      situation:"CX teams across North America tracked KPI feedback, tactical initiatives, customer-to-org mapping, and retention risk across scattered spreadsheets and a manual Power App process, with no single connected place to work from.",
+      task:"Build and ship a workspace of purpose-built apps covering the recurring operational gaps the team kept running into, moving fast as a single builder using AI-assisted development.",
+      action:"Designed and shipped a workspace of five live apps, including Performance Feedback (KPI-linked comments tied to operating model meetings, with full review history per metric), CX TIP (tactical initiatives tracked from open to closed with clear ownership), Voice of the Customer & Retention Risk (customer sentiment, retention risk, and churn/downtrade signals), and NAM CX Mapping (consolidated customer-to-org mapping, replacing a manual Power App process).",
+      result:"Five apps live and in active day-to-day use across the CX organization, replacing manual spreadsheet and Power App workflows with one connected workspace — built and shipped solo using AI-assisted (\"vibe coded\") development.",
+      note:"Liked: shipping a full workspace of real, actively-used tools solo by leaning on AI-assisted development to move fast.",
+      outcomes:["5 apps shipped and live","Replaced manual Power App mapping","Single connected CX workspace"],
+      stack:["AI-assisted (\"vibe coded\") development","Internal web apps"]
+    },
+    {
       id:"customer-temperature", category:"Machine Learning and AI",
-      name:"Customer Temperature (Daily CX Insights)",
-      summary:"Daily CX feedback app with topic clustering over free-text to surface themes and trends.",
-      situation:"Leadership needed a daily read on “customer temperature” from frontline CX colleagues.",
-      task:"Capture daily feedback/comments and analyze trends to proactively spot risks and highlights.",
-      action:"Built an app to collect daily feedback; analyzed time trends and used topic clustering on free-text to surface themes — what’s going well vs. issues.",
-      result:"A year-round journey view for leadership/managers, plus theme rollups that remove the need to read every comment.",
+      name:"Voice of the Customer & Retention Risk",
+      summary:"Daily CX sentiment, retention-risk, and churn/downtrade signals surfaced from frontline feedback via topic clustering — now part of the CX Intelligence Platform workspace.",
+      situation:"Leadership needed a daily read on customer sentiment, retention risk, and the reasons behind churn and downtrading from frontline CX colleagues.",
+      task:"Capture daily feedback/comments and analyze trends to proactively spot retention risks and highlights.",
+      action:"Built an app to collect daily feedback; analyzed time trends and used topic clustering on free-text to surface themes — what’s going well vs. issues — and retention-risk signals.",
+      result:"A year-round journey view for leadership/managers, plus theme rollups that remove the need to read every comment. Now one of five apps in the CX Intelligence Platform workspace, renamed Voice of the Customer & Retention Risk to reflect its expanded scope.",
       note:"Liked: turning qualitative feedback into actionable themes. Hated: very short comments that reduce separability.",
-      outcomes:["Proactive risk spotting","Theme-level rollups"],
+      outcomes:["Proactive risk spotting","Theme-level rollups","Retention-risk visibility"],
       stack:["App (feedback capture)","Topic clustering","Analytics"]
     },
     {
