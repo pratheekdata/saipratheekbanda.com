@@ -378,14 +378,55 @@ section[data-leg]{scroll-margin-top:3.5rem}
 
 /* ---------- control tower ---------- */
 #tower{ padding:1rem 0 3rem }
-.tower-wrap{ max-width:780px; margin:0 auto; padding:0 1.5rem }
-.tower-flow{
-  margin-bottom:2rem; overflow-x:auto; padding-bottom:.5rem;
+.tower-wrap{ max-width:1040px; margin:0 auto; padding:0 1.5rem }
+.pipeline{
+  display:flex; align-items:stretch; margin-bottom:2rem;
+  overflow-x:auto; padding:.5rem .25rem 1rem;
   mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%);
 }
-.tower-flow .mermaid{ display:flex; justify-content:center; min-width:640px }
-.tower-flow svg{ max-width:100%; height:auto }
+.pipe-node{
+  flex:0 0 auto; min-width:138px; max-width:160px;
+  border-radius:10px; border:1px solid var(--line);
+  background:linear-gradient(160deg, var(--ink-3), var(--ink-2));
+  padding:.9rem .85rem; text-align:center;
+  box-shadow:0 12px 28px rgba(0,0,0,.35);
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.pipe-node:hover{ transform:translateY(-4px) }
+.pipe-icon{ display:flex; align-items:center; justify-content:center; width:1.6rem; height:1.6rem; margin:0 auto .5rem; color:var(--brine) }
+.pipe-icon svg{ width:100%; height:100% }
+.pipe-node b{ display:block; font-family:var(--font-display); font-size:.82rem; color:var(--text); text-transform:uppercase; letter-spacing:.01em; margin-bottom:.2rem }
+.pipe-sub{ display:block; font-family:var(--font-mono); font-size:.68rem; color:var(--dim); letter-spacing:.02em }
+.pipe-node.pipe-dest{
+  border-color:var(--signal);
+  background:linear-gradient(160deg, color-mix(in oklab, var(--signal) 22%, var(--ink-3)), var(--ink-2));
+  box-shadow:0 0 0 1px var(--signal), 0 0 32px color-mix(in oklab, var(--signal) 40%, transparent), 0 12px 28px rgba(0,0,0,.35);
+  animation:pipe-pulse 2.6s ease-in-out infinite;
+}
+.pipe-dest .pipe-icon{ color:var(--signal) }
+@keyframes pipe-pulse{
+  0%,100%{ box-shadow:0 0 0 1px var(--signal), 0 0 24px color-mix(in oklab, var(--signal) 30%, transparent), 0 12px 28px rgba(0,0,0,.35) }
+  50%{ box-shadow:0 0 0 1px var(--signal), 0 0 44px color-mix(in oklab, var(--signal) 55%, transparent), 0 12px 28px rgba(0,0,0,.35) }
+}
+.pipe-link{ position:relative; flex:1 1 44px; min-width:32px; align-self:center; height:2px; margin:0 .15rem; background:linear-gradient(90deg, var(--brine), color-mix(in oklab, var(--brine) 40%, transparent)) }
+.pipe-dot{
+  position:absolute; top:50%; left:0; width:6px; height:6px; border-radius:50%;
+  background:var(--brine); box-shadow:0 0 8px 1px var(--brine);
+  transform:translate(-50%,-50%);
+  animation:pipe-flow 2.4s linear infinite;
+  animation-delay:calc(var(--i) * .35s);
+}
+@keyframes pipe-flow{
+  0%{ left:0; opacity:0 }
+  12%{ opacity:1 }
+  88%{ opacity:1 }
+  100%{ left:100%; opacity:0 }
+}
+@media (prefers-reduced-motion: reduce){
+  .pipe-node.pipe-dest{ animation:none }
+  .pipe-dot{ animation:none; left:50%; opacity:1 }
+}
 .tower-stats{ display:grid; grid-template-columns:repeat(auto-fit, minmax(170px,1fr)); gap:1rem }
 .stat-tile{ border:1px solid var(--line); border-radius:2px; padding:1.1rem 1.2rem; background:var(--ink-2) }
 .stat-tile .num{ font-family:var(--font-display); font-weight:800; font-size:1.8rem; color:var(--signal); font-variant-numeric:tabular-nums }
