@@ -257,15 +257,22 @@
     </div>
     <div class="tower-wrap reveal">
       <div class="tower-flow">
-        <div class="tf-box"><b>Salesforce</b>Case data</div>
-        <span class="tf-arrow">→</span>
-        <div class="tf-box"><b>Cisco Webex CC</b>Telephony metrics</div>
-        <span class="tf-arrow">→</span>
-        <div class="tf-box"><b>ADLS + Databricks</b>Curated pipelines</div>
-        <span class="tf-arrow">→</span>
-        <div class="tf-box"><b>SQL KPI layer</b>Standardized metrics</div>
-        <span class="tf-arrow">→</span>
-        <div class="tf-box"><b>Power BI</b>Daily rollups</div>
+        <pre class="mermaid">
+flowchart LR
+  A["`**Salesforce**
+Case data`"]
+  B["`**Cisco Webex CC**
+Telephony metrics`"]
+  C["`**ADLS + Databricks**
+Curated pipelines`"]
+  D["`**SQL KPI layer**
+Standardized metrics`"]
+  E["`**Power BI**
+Daily rollups`"]
+  A --> B --> C --> D --> E
+  classDef dest fill:#e8873a,stroke:#e8873a,color:#1a0e02,font-weight:bold;
+  class E dest
+        </pre>
       </div>
       <div class="tower-stats">
         <div class="stat-tile"><div class="num">300+</div><div class="lbl">Colleagues &amp; leadership served</div></div>
@@ -371,6 +378,26 @@
   </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
+<script>
+  if (window.mermaid) {
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'base',
+      securityLevel: 'strict',
+      fontFamily: 'ui-monospace, "SF Mono", "Cascadia Code", Consolas, Menlo, monospace',
+      themeVariables: {
+        darkMode: true,
+        background: '#111d2c',
+        primaryColor: '#111d2c',
+        primaryTextColor: '#e9e2d2',
+        primaryBorderColor: '#3a4d60',
+        lineColor: '#49b8ac',
+        fontSize: '13px'
+      }
+    });
+  }
+</script>
 <script src="journey.js"></script>
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
