@@ -415,27 +415,19 @@
     });
   }
 
-  // mobile "next section" jump button
+  // "next screen" button: advance one viewport at a time so long chapters
+  // (cargo bays, storm card, tower stats, skills grid) never get skipped
   var nextLegBtn = document.getElementById('next-leg-btn');
-  var nextLegLabel = document.getElementById('next-leg-label');
-  var legOrder = legSections.map(function(s){ return s.getAttribute('data-leg'); });
-  var nextLegTargetId = null;
   function syncNextLegBtn(){
-    var idx = legOrder.indexOf(currentLeg);
-    var nextIdx = idx + 1;
-    if (idx === -1 || nextIdx >= legSections.length) {
-      nextLegBtn.hidden = true;
-      nextLegTargetId = null;
-      return;
-    }
-    nextLegBtn.hidden = false;
-    nextLegLabel.textContent = 'Next: ' + legOrder[nextIdx];
-    nextLegTargetId = legSections[nextIdx].id;
+    var doc = document.documentElement;
+    var maxScroll = doc.scrollHeight - window.innerHeight;
+    nextLegBtn.hidden = maxScroll <= 0 || window.scrollY >= maxScroll - 24;
   }
   nextLegBtn.addEventListener('click', function(){
-    if (!nextLegTargetId) return;
-    var target = document.getElementById(nextLegTargetId);
-    if (target) target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    var doc = document.documentElement;
+    var maxScroll = doc.scrollHeight - window.innerHeight;
+    var target = Math.min(maxScroll, window.scrollY + window.innerHeight * 0.9);
+    window.scrollTo({ top: target, behavior: reduceMotion ? 'auto' : 'smooth' });
   });
 
   var ticking = false;
