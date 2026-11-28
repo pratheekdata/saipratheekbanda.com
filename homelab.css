@@ -1,5 +1,21 @@
 .hub {
   padding: 2rem 0 4rem;
+  --teal-text: #0e6b61;
+  --amber-text: #8a540a;
+}
+html[data-theme="light"] .hub {
+  --teal-text: #0e6b61;
+  --amber-text: #8a540a;
+}
+html[data-theme="dark"] .hub {
+  --teal-text: #2dd4bf;
+  --amber-text: #d9a441;
+}
+@media (prefers-color-scheme: dark) {
+  .hub {
+    --teal-text: #2dd4bf;
+    --amber-text: #d9a441;
+  }
 }
 
 .hub-hero {
@@ -126,7 +142,7 @@
   padding: .3rem .5rem;
   border-radius: 999px;
   background: color-mix(in oklab, #24b8a6 15%, transparent);
-  color: #168b7e;
+  color: var(--teal-text);
 }
 
 .portal-lock {
@@ -138,7 +154,7 @@
   border: 1px solid color-mix(in oklab, #24b8a6 35%, transparent);
   border-radius: 14px;
   background: color-mix(in oklab, #24b8a6 12%, transparent);
-  color: #168b7e;
+  color: var(--teal-text);
 }
 
 .portal-lock svg {
@@ -147,7 +163,7 @@
 }
 
 .portal-kicker {
-  color: #168b7e;
+  color: var(--teal-text);
   margin: 1.1rem 0 .4rem;
 }
 
@@ -210,7 +226,7 @@
 }
 
 .section-heading .hub-eyebrow {
-  color: #168b7e;
+  color: var(--teal-text);
   margin-bottom: .6rem;
 }
 
@@ -241,7 +257,7 @@
 }
 
 .hub-card-icon {
-  color: #168b7e;
+  color: var(--teal-text);
   font-size: 1.5rem;
 }
 
@@ -292,12 +308,12 @@
   height: 2rem;
   border-radius: 50%;
   background: color-mix(in oklab, #d28a22 16%, transparent);
-  color: #a6660c;
+  color: var(--amber-text);
   font-weight: 800;
 }
 
 .access-note .hub-eyebrow {
-  color: #a6660c;
+  color: var(--amber-text);
   margin: 0 0 .4rem;
 }
 
