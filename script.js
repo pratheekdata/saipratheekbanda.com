@@ -59,6 +59,42 @@
 })();
 // ---- end of 2-position THEME TOGGLE ----
 
+// ---- Mobile menu toggle ----
+(function () {
+  const btn = document.querySelector('.menu-btn');
+  if (!btn) return;
+  const menu = document.getElementById(btn.getAttribute('aria-controls')) || document.querySelector('.menu');
+  if (!menu) return;
+
+  function closeMenu() {
+    menu.classList.remove('show');
+    btn.setAttribute('aria-expanded', 'false');
+  }
+
+  btn.addEventListener('click', function () {
+    const isOpen = menu.classList.toggle('show');
+    btn.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  menu.addEventListener('click', function (e) {
+    if (e.target.closest('a')) closeMenu();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && menu.classList.contains('show')) {
+      closeMenu();
+      btn.focus();
+    }
+  });
+
+  document.addEventListener('click', function (e) {
+    if (menu.classList.contains('show') && !menu.contains(e.target) && e.target !== btn) {
+      closeMenu();
+    }
+  });
+})();
+// ---- end of Mobile menu toggle ----
+
 // ---- Contact form (Formspree fetch submit) ----
 document.addEventListener('DOMContentLoaded', function () {
   const form = document.getElementById('contact-form');

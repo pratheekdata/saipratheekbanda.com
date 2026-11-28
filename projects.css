@@ -340,7 +340,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: var(--brand);
+  background: var(--brand-solid, var(--brand));
   color: #fff;
   font-size: .75rem;
   font-weight: 700;
@@ -456,7 +456,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: var(--brand);
+  background: var(--brand-solid, var(--brand));
   color: #fff;
   font-size: .68rem;
   font-weight: 700;

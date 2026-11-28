@@ -1,0 +1,355 @@
+.hub {
+  padding: 2rem 0 4rem;
+}
+
+.hub-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+  min-height: 570px;
+  padding: 2.5rem 0 3rem;
+}
+
+.hub-intro {
+  max-width: 650px;
+}
+
+.hub-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  color: var(--muted);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .13em;
+  margin: 0 0 1rem;
+}
+
+.hub-eyebrow .status-dot {
+  margin-right: .1rem;
+}
+
+.hub-intro h1 {
+  max-width: 650px;
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  letter-spacing: -.055em;
+  line-height: 1.02;
+  margin: 0;
+}
+
+.hub-intro .accent {
+  background-image: linear-gradient(100deg, #24b8a6, #0a66c2);
+}
+
+.hub-lede {
+  max-width: 570px;
+  color: var(--muted);
+  font-size: 1.1rem;
+  margin: 1.25rem 0 1.5rem;
+}
+
+.hub-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.hub-back {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.hub-back span {
+  color: var(--brand);
+  padding-left: .2rem;
+}
+
+.hub-principles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 1.3rem;
+  margin-top: 2.5rem;
+  color: var(--muted);
+  font-size: .82rem;
+}
+
+.hub-principles b {
+  color: var(--brand);
+  font-size: .7rem;
+  margin-right: .3rem;
+}
+
+.portal-card {
+  position: relative;
+  max-width: 430px;
+  width: 100%;
+  justify-self: end;
+  overflow: hidden;
+  padding: 1.35rem;
+  border: 1px solid color-mix(in oklab, var(--text) 12%, transparent);
+  border-radius: 22px;
+  background:
+    radial-gradient(500px 280px at 90% 0%, color-mix(in oklab, #24b8a6 18%, transparent), transparent 60%),
+    color-mix(in oklab, var(--card) 92%, transparent);
+  box-shadow: 0 24px 70px color-mix(in oklab, var(--text) 12%, transparent);
+}
+
+.portal-topline,
+.portal-row,
+.portal-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.portal-label,
+.preview-tag,
+.portal-kicker,
+.hub-card-label {
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+
+.portal-label {
+  color: var(--muted);
+}
+
+.portal-label span {
+  color: #24b8a6;
+  margin-right: .3rem;
+}
+
+.preview-tag {
+  padding: .3rem .5rem;
+  border-radius: 999px;
+  background: color-mix(in oklab, #24b8a6 15%, transparent);
+  color: #168b7e;
+}
+
+.portal-lock {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-top: 2.1rem;
+  border: 1px solid color-mix(in oklab, #24b8a6 35%, transparent);
+  border-radius: 14px;
+  background: color-mix(in oklab, #24b8a6 12%, transparent);
+  color: #168b7e;
+}
+
+.portal-lock svg {
+  width: 24px;
+  height: 24px;
+}
+
+.portal-kicker {
+  color: #168b7e;
+  margin: 1.1rem 0 .4rem;
+}
+
+.portal-card h2 {
+  font-size: 1.55rem;
+  letter-spacing: -.03em;
+  margin: 0;
+}
+
+.portal-copy {
+  color: var(--muted);
+  font-size: .9rem;
+  margin: .55rem 0 1.2rem;
+}
+
+.portal-divider {
+  height: 1px;
+  background: color-mix(in oklab, var(--text) 10%, transparent);
+  margin-bottom: .35rem;
+}
+
+.portal-row {
+  gap: 1rem;
+  padding: .65rem 0;
+  border-bottom: 1px solid color-mix(in oklab, var(--text) 7%, transparent);
+  font-size: .82rem;
+}
+
+.row-status {
+  color: var(--muted);
+  font-size: .72rem;
+}
+
+.portal-foot {
+  justify-content: flex-start;
+  gap: .55rem;
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: .72rem;
+}
+
+.status-dot {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #24b8a6;
+  box-shadow: 0 0 0 3px color-mix(in oklab, #24b8a6 17%, transparent);
+}
+
+.hub-section {
+  padding: 2.5rem 0 3rem;
+  border-top: 1px solid color-mix(in oklab, var(--text) 10%, transparent);
+}
+
+.section-heading {
+  max-width: 650px;
+  margin-bottom: 1.5rem;
+}
+
+.section-heading .hub-eyebrow {
+  color: #168b7e;
+  margin-bottom: .6rem;
+}
+
+.section-heading h2 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  letter-spacing: -.04em;
+  line-height: 1.1;
+  margin: 0 0 .7rem;
+}
+
+.section-heading > p:last-child {
+  color: var(--muted);
+  margin: 0;
+}
+
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.hub-card {
+  min-height: 235px;
+  padding: 1.25rem;
+  border: 1px solid color-mix(in oklab, var(--text) 10%, transparent);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+
+.hub-card-icon {
+  color: #168b7e;
+  font-size: 1.5rem;
+}
+
+.hub-card-label {
+  color: var(--muted);
+  margin: 1.1rem 0 .45rem;
+}
+
+.hub-card h3 {
+  margin: 0 0 .45rem;
+  font-size: 1.15rem;
+}
+
+.hub-card > p:not(.hub-card-label) {
+  color: var(--muted);
+  font-size: .9rem;
+  margin: 0;
+}
+
+.hub-card-state {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  color: var(--muted);
+  font-size: .75rem;
+  margin-top: 1.15rem;
+}
+
+.hub-card-state .status-dot {
+  width: 6px;
+  height: 6px;
+}
+
+.access-note {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem;
+  padding: 1.35rem;
+  border: 1px solid color-mix(in oklab, #d28a22 30%, transparent);
+  border-radius: var(--radius);
+  background: color-mix(in oklab, #d28a22 7%, var(--card));
+}
+
+.access-icon {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: color-mix(in oklab, #d28a22 16%, transparent);
+  color: #a6660c;
+  font-weight: 800;
+}
+
+.access-note .hub-eyebrow {
+  color: #a6660c;
+  margin: 0 0 .4rem;
+}
+
+.access-note h2 {
+  font-size: 1.1rem;
+  margin: 0 0 .4rem;
+}
+
+.access-note p:last-child {
+  max-width: 850px;
+  color: var(--muted);
+  font-size: .9rem;
+  margin: 0;
+}
+
+@media (max-width: 860px) {
+  .hub-hero {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    min-height: auto;
+    padding-top: 3rem;
+  }
+
+  .portal-card {
+    justify-self: start;
+  }
+}
+
+@media (max-width: 640px) {
+  .hub {
+    padding-top: 1rem;
+  }
+
+  .hub-hero {
+    padding-top: 2rem;
+  }
+
+  .hub-principles {
+    display: grid;
+    gap: .6rem;
+    margin-top: 1.8rem;
+  }
+
+  .hub-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hub-card {
+    min-height: 0;
+  }
+
+  .access-note {
+    grid-template-columns: 1fr;
+  }
+}
