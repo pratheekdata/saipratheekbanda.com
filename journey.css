@@ -107,6 +107,23 @@ section[data-leg]{scroll-margin-top:3.5rem}
 .legnav button[aria-current="true"]{background:var(--signal); border-color:var(--signal)}
 @media (max-width:760px){ .legnav{display:none} }
 
+/* ---------- mobile "next section" jump button ---------- */
+.next-leg-btn{
+  display:none;
+  position:fixed; left:50%; bottom:3.5rem; z-index:66;
+  transform:translateX(-50%);
+  align-items:center; gap:.35rem;
+  font-family:var(--font-mono); font-size:.78rem; letter-spacing:.04em; text-transform:uppercase;
+  color:var(--text); background:color-mix(in srgb, var(--ink-2) 92%, transparent);
+  border:1px solid var(--line); border-radius:999px;
+  padding:.65rem 1.15rem;
+  opacity:0; pointer-events:none;
+  transition:opacity .3s ease, border-color .15s ease, color .15s ease;
+}
+.next-leg-btn.is-on{opacity:1; pointer-events:auto}
+.next-leg-btn:hover, .next-leg-btn:focus-visible{ color:var(--signal); border-color:var(--signal-dim) }
+@media (max-width:760px){ .next-leg-btn{ display:inline-flex } }
+
 /* ---------- generic reveal: visible at rest; is-seen only adds a settle-in nudge ---------- */
 .reveal{opacity:1; transform:none; transition:transform .5s ease}
 .reveal:not(.is-seen){transform:translateY(10px)}

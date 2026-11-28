@@ -345,6 +345,33 @@
   if (portNextBtn) portNextBtn.addEventListener('click', function(){ showPort(currentPortIndex + 1); });
   showPort(0);
 
+  // swipe left/right on mobile to move between ports
+  var portPanelsEl = document.querySelector('.port-panels');
+  if (portPanelsEl) {
+    var touchStartX = 0, touchStartY = 0, touchDX = 0, touchDY = 0, touching = false;
+    portPanelsEl.addEventListener('touchstart', function(e){
+      var t = e.changedTouches[0];
+      touchStartX = t.clientX; touchStartY = t.clientY;
+      touchDX = 0; touchDY = 0; touching = true;
+    }, { passive: true });
+    portPanelsEl.addEventListener('touchmove', function(e){
+      if (!touching) return;
+      var t = e.changedTouches[0];
+      touchDX = t.clientX - touchStartX;
+      touchDY = t.clientY - touchStartY;
+      if (Math.abs(touchDX) > Math.abs(touchDY)) e.preventDefault();
+    }, { passive: false });
+    portPanelsEl.addEventListener('touchend', function(){
+      if (!touching) return;
+      touching = false;
+      var SWIPE_THRESHOLD = 40;
+      if (Math.abs(touchDX) > SWIPE_THRESHOLD && Math.abs(touchDX) > Math.abs(touchDY)) {
+        if (touchDX < 0) showPort(currentPortIndex + 1);
+        else showPort(currentPortIndex - 1);
+      }
+    });
+  }
+
   // ========== page-level "leg" tracking + tracker visibility ==========
   var legSections = Array.prototype.slice.call(document.querySelectorAll('[data-leg]'));
   var currentLeg = legSections.length ? legSections[0].getAttribute('data-leg') : '';
@@ -370,6 +397,7 @@
       tracker.classList.toggle('is-on', show);
       legnavEl.classList.toggle('is-on', show);
       manifestTabEl.classList.toggle('is-compact', show);
+      nextLegBtn.classList.toggle('is-on', show);
       // Keyboard/screen-reader users should never tab through nav controls that
       // are invisible (opacity:0, pointer-events:none) while still in the hero.
       legnavButtons.forEach(function(b){ b.tabIndex = show ? 0 : -1; });
@@ -387,6 +415,29 @@
     });
   }
 
+  // mobile "next section" jump button
+  var nextLegBtn = document.getElementById('next-leg-btn');
+  var nextLegLabel = document.getElementById('next-leg-label');
+  var legOrder = legSections.map(function(s){ return s.getAttribute('data-leg'); });
+  var nextLegTargetId = null;
+  function syncNextLegBtn(){
+    var idx = legOrder.indexOf(currentLeg);
+    var nextIdx = idx + 1;
+    if (idx === -1 || nextIdx >= legSections.length) {
+      nextLegBtn.hidden = true;
+      nextLegTargetId = null;
+      return;
+    }
+    nextLegBtn.hidden = false;
+    nextLegLabel.textContent = 'Next: ' + legOrder[nextIdx];
+    nextLegTargetId = legSections[nextIdx].id;
+  }
+  nextLegBtn.addEventListener('click', function(){
+    if (!nextLegTargetId) return;
+    var target = document.getElementById(nextLegTargetId);
+    if (target) target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+  });
+
   var ticking = false;
   function updateProgress(){
     ticking = false;
@@ -396,6 +447,7 @@
     trFill.style.width = pct.toFixed(0) + '%';
     trPct.textContent = pct.toFixed(0) + '%';
     syncLegnav();
+    syncNextLegBtn();
   }
   window.addEventListener('scroll', function(){
     if (!ticking) { ticking = true; requestAnimationFrame(updateProgress); }
