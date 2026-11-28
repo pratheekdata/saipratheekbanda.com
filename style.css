@@ -107,10 +107,12 @@ a:hover { text-decoration: underline; }
 .card { background: var(--card); padding: 1.25rem; border-radius: var(--radius); }
 .card h2 { margin-top: 0; }
 
+#about { margin-top: clamp(3rem, 6vw, 4.5rem); }
+
 .bullets { margin: .5rem 0 0; padding-left: 1.1rem; }
 .bullets li { margin: .25rem 0; }
 
-#work { padding: 2rem 0; }
+#work { padding: clamp(3rem, 6vw, 4.5rem) 0 2rem; }
 #work h2 { margin-bottom: .75rem; }
 .section-subhead { color: var(--muted); margin: -.25rem 0 1rem; }
 .section-subtitle { margin: 0 0 .75rem; font-size: 1.05rem; }
@@ -158,11 +160,10 @@ a:hover { text-decoration: underline; }
 }
 .tags.lg span { font-size: .95rem; padding: .35rem .7rem; }
 
-#skills { margin: 1.25rem 0 2rem; }
 .skill-subsection { margin-top: 1rem; }
 .skill-subsection h3 { margin: 0 0 .6rem; font-size: 1.05rem; }
 
-.contact { text-align: center; padding: 2rem 0 2.5rem; }
+.contact { text-align: center; padding: clamp(3rem, 6vw, 4.5rem) 0 2.5rem; }
 .contact .ctas { justify-content: center; }
 
 .footer { border-top: 1px solid color-mix(in oklab, var(--text) 12%, transparent); padding: 1.25rem 0; text-align: center; color: var(--muted); }
@@ -247,7 +248,7 @@ html { overflow-x: hidden; }
 /* ===== Horizontal Experience Timeline (fits container, no scroll) ===== */
 
 /* spacing from About so sections don't merge */
-.experience { margin-top: 1.4rem; }
+.experience { margin-top: clamp(3rem, 6vw, 4.5rem); }
 
 /* container: equal columns across the available width (no horizontal scroll) */
 .h-timeline{
@@ -488,17 +489,19 @@ html { overflow-x: hidden; }
   margin: 0 0 .6rem;
 }
 
-/* ===== Impact strip ===== */
+/* ===== Stats + journey teaser card ===== */
+.stats-card {
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
+  padding: 1.5rem 1.25rem;
+  background: var(--card);
+  border-radius: var(--radius);
+  border: 1px solid color-mix(in oklab, var(--brand) 15%, transparent);
+}
 .impact-strip {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-around;
   gap: 1.5rem 1rem;
-  padding: 1.5rem 1.25rem;
-  margin: 1.5rem 0;
-  background: var(--card);
-  border-radius: var(--radius);
-  border: 1px solid color-mix(in oklab, var(--brand) 15%, transparent);
 }
 .impact-item {
   display: flex;
@@ -522,19 +525,22 @@ html { overflow-x: hidden; }
   font-weight: 500;
 }
 
-/* ===== Journey teaser ===== */
+/* ===== Journey teaser (inside .stats-card) ===== */
 .journey-teaser {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
   flex-wrap: wrap;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid color-mix(in oklab, var(--text) 10%, transparent);
 }
-.journey-teaser h2 { margin: 0 0 .35rem; font-size: 1.3rem; }
-.journey-teaser p { margin: 0; color: var(--muted); max-width: 42ch; }
+.teaser-kicker { margin: 0 0 .35rem; font-size: 1.05rem; font-weight: 700; }
+.teaser-body { margin: 0; color: var(--muted); max-width: 42ch; }
 
 /* ===== Skill domain cards ===== */
-#skills { margin: 1.25rem 0 2rem; }
+#skills { margin: clamp(3rem, 6vw, 4.5rem) 0 2rem; }
 #skills h2 { margin-bottom: .25rem; }
 .skill-cards {
   display: grid;

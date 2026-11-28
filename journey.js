@@ -22,7 +22,7 @@
       situation:"CX lacked a clear operational view of middle-mile performance, making it hard to understand delivery delays and customer impact.",
       task:"Highlight transit delays, link them to contractual expectations, and identify lanes causing revenue loss.",
       action:"Built analytics tracking lane-level performance, comparing actuals vs contractual commitments, and identifying recurring delay patterns.",
-      result:"Immediate impact — identified chronically late lanes, enabling decisions to adjust or remove underperforming lanes.",
+      result:"Immediate impact: identified chronically late lanes, enabling decisions to adjust or remove underperforming lanes.",
       note:"Liked: instant impact from clear lane-level insight. Hated: validating inconsistent contractual data from sales.",
       outcomes:["Lane-level performance insights","Revenue leakage reduction"],
       stack:["Snowflake","Azure Data Platform","SQL","PySpark","KPI Modeling"]
@@ -45,7 +45,7 @@
       summary:"Central KPI marketplace and governed data model to standardize program performance reporting and reduce ad-hoc analysis.",
       situation:"Program and performance reporting needed a central place for products/programs and common KPIs to support monthly and ad-hoc decision-making.",
       task:"Create a structured marketplace of KPI views with consistent definitions and reusable relationships across key entities.",
-      action:"Built a curated KPI marketplace and implemented an ER model to maintain relationships between customers, colleagues, products/programs, and KPI metrics — making KPI definitions reusable and governed.",
+      action:"Built a curated KPI marketplace and implemented an ER model to maintain relationships between customers, colleagues, products/programs, and KPI metrics, making KPI definitions reusable and governed.",
       result:"Became the primary analytics layer for program reporting, cutting ad-hoc analysis requests and enabling consistent KPI reviews across product and leadership teams.",
       note:"Liked: turning scattered program knowledge into a clean, reusable catalog. Hated: normalizing KPI names/thresholds that varied by team.",
       outcomes:["Consistent KPI views","Lower ad-hoc reporting","Reusable KPI definitions"],
@@ -70,7 +70,7 @@
       situation:"Arriving shipments often had operational exceptions that were not consistently communicated to customers in time, leading to port delays, financial penalties, and movement disruptions.",
       task:"Use data rules to detect shipment exceptions early and automatically inform customers, enabling smoother transitions and reduced operational risk.",
       action:"Built a rule-based automation that applies exception rules to shipment data, identifies potential issues before arrival, and sends proactive customer communications.",
-      result:"Prevented port delays and fines across North America, saving an estimated $100K+/year and eliminating 400+ hours of manual exception handling annually — shifting the team from reactive firefighting to proactive communication.",
+      result:"Prevented port delays and fines across North America, saving an estimated $100K+/year and eliminating 400+ hours of manual exception handling annually, shifting the team from reactive firefighting to proactive communication.",
       note:"Liked: leaning on SMEs across the US/Canada/Mexico to define real, rule-based exceptions. Hated: being the sole technical person navigating the landscape.",
       outcomes:["Proactive customer communication","Reduced risk of port delays/fines","Lower manual effort"],
       stack:["Python","Data rules","Email/API automation","Logging & monitoring","Idempotent processing"]
@@ -81,7 +81,7 @@
       summary:"Reusable Python toolkit standardizing authentication, retries, and operations across SharePoint, Power BI, email, and SQL.",
       situation:"Multiple projects required repeated integrations with Microsoft services (SharePoint, Power BI, SQL, email), causing duplicated effort and inconsistent patterns.",
       task:"Create a reusable toolkit that simplifies common operations and standardizes how integrations are handled across projects.",
-      action:"Packaged a Python toolkit with modules for SharePoint publishing/archival, Power BI status checks and refresh triggers, SendGrid email automation, and SQL helpers — centralizing auth, retries, and logging.",
+      action:"Packaged a Python toolkit with modules for SharePoint publishing/archival, Power BI status checks and refresh triggers, SendGrid email automation, and SQL helpers, centralizing auth, retries, and logging.",
       result:"Faster project delivery and less “reinvent the wheel” scripting across analytics and automation solutions.",
       note:"Liked: a plug-and-play toolkit replacing repeated custom code. Hated: small API differences plus ongoing maintenance.",
       outcomes:["Faster delivery","Reduced repeated scripting","More reliable integrations"],
@@ -95,7 +95,7 @@
       task:"Build a reliable way to extract Cisco Webex Contact Center metrics on a repeatable cadence for analytics and reporting.",
       action:"Developed a Python package using GraphQL queries to retrieve agent/queue performance stats, standardize outputs for downstream KPI layers, and handle pagination/query shaping efficiently.",
       result:"Reliable, automated access to telephony performance data used in CX analytics and operational reporting.",
-      note:"Liked: GraphQL’s precision — pulling exactly the fields needed. Hated: pagination limits and cross-schema linking.",
+      note:"Liked: GraphQL’s precision, pulling exactly the fields needed. Hated: pagination limits and cross-schema linking.",
       outcomes:["Automated telephony metrics retrieval","Stable inputs for KPI layers"],
       stack:["Python","GraphQL","Cisco Webex Contact Center","API integration","Data shaping"]
     },
@@ -114,11 +114,11 @@
     {
       id:"cx-intelligence-platform", category:"Automation & Data Apps",
       name:"CX Intelligence Platform",
-      summary:"A self-built workspace of AI-assisted (\"vibe coded\") internal apps for the CX organization — KPI feedback, initiative tracking, customer mapping, and retention-risk signals in one place.",
+      summary:"A self-built workspace of AI-assisted (\"vibe coded\") internal apps for the CX organization: KPI feedback, initiative tracking, customer mapping, and retention-risk signals in one place.",
       situation:"CX teams across North America tracked KPI feedback, tactical initiatives, customer-to-org mapping, and retention risk across scattered spreadsheets and a manual Power App process, with no single connected place to work from.",
       task:"Build and ship a workspace of purpose-built apps covering the recurring operational gaps the team kept running into, moving fast as a single builder using AI-assisted development.",
       action:"Designed and shipped a workspace of five live apps, including Performance Feedback (KPI-linked comments tied to operating model meetings, with full review history per metric), CX TIP (tactical initiatives tracked from open to closed with clear ownership), Voice of the Customer & Retention Risk (customer sentiment, retention risk, and churn/downtrade signals), and NAM CX Mapping (consolidated customer-to-org mapping, replacing a manual Power App process).",
-      result:"Five apps live and in active day-to-day use across the CX organization, replacing manual spreadsheet and Power App workflows with one connected workspace — built and shipped solo using AI-assisted (\"vibe coded\") development.",
+      result:"Five apps live and in active day-to-day use across the CX organization, replacing manual spreadsheet and Power App workflows with one connected workspace, built and shipped solo using AI-assisted (\"vibe coded\") development.",
       note:"Liked: shipping a full workspace of real, actively-used tools solo by leaning on AI-assisted development to move fast.",
       outcomes:["5 apps shipped and live","Replaced manual Power App mapping","Single connected CX workspace"],
       stack:["AI-assisted (\"vibe coded\") development","Internal web apps"]
@@ -126,10 +126,10 @@
     {
       id:"customer-temperature", category:"Machine Learning and AI",
       name:"Voice of the Customer & Retention Risk",
-      summary:"Daily CX sentiment, retention-risk, and churn/downtrade signals surfaced from frontline feedback via topic clustering — now part of the CX Intelligence Platform workspace.",
+      summary:"Daily CX sentiment, retention-risk, and churn/downtrade signals surfaced from frontline feedback via topic clustering, now part of the CX Intelligence Platform workspace.",
       situation:"Leadership needed a daily read on customer sentiment, retention risk, and the reasons behind churn and downtrading from frontline CX colleagues.",
       task:"Capture daily feedback/comments and analyze trends to proactively spot retention risks and highlights.",
-      action:"Built an app to collect daily feedback; analyzed time trends and used topic clustering on free-text to surface themes — what’s going well vs. issues — and retention-risk signals.",
+      action:"Built an app to collect daily feedback; analyzed time trends and used topic clustering on free-text to surface themes (what’s going well vs. issues) and retention-risk signals.",
       result:"A year-round journey view for leadership/managers, plus theme rollups that remove the need to read every comment. Now one of five apps in the CX Intelligence Platform workspace, renamed Voice of the Customer & Retention Risk to reflect its expanded scope.",
       note:"Liked: turning qualitative feedback into actionable themes. Hated: very short comments that reduce separability.",
       outcomes:["Proactive risk spotting","Theme-level rollups","Retention-risk visibility"],
@@ -153,7 +153,7 @@
       summary:"Forward-looking supply chain forecasting pipeline estimating shipment volumes to improve planning and allocation decisions.",
       situation:"Forecasting for shipment volumes lacked consistency due to fragmented data sources (NSCP, MODS) and unclear validation logic, leading to planning inefficiencies.",
       task:"Develop a forward-looking forecasting process that consolidates multiple data sources and provides reliable volume estimates for planning and allocation.",
-      action:"Built a PySpark pipeline integrating NSCP and MODS shipment data, applying validation rules, and generating weekly forward-looking forecasts at lane level — with smoothing and logic-based adjustments for stability.",
+      action:"Built a PySpark pipeline integrating NSCP and MODS shipment data, applying validation rules, and generating weekly forward-looking forecasts at lane level, with smoothing and logic-based adjustments for stability.",
       result:"Delivered structured and validated forecasts enabling better planning discussions, improved allocation visibility, and identification of data inconsistencies impacting forecast accuracy.",
       note:"Liked: solving messy real-world data problems with a directly usable output. Hated: reconciling systems with different definitions of truth.",
       outcomes:["Improved forecast reliability","Better allocation planning","Enhanced visibility into shipment volumes and trends"],
@@ -446,7 +446,7 @@
     numSavings.textContent = '$0'; numHours.textContent = '0';
 
     if (reduceMotion) {
-      setBanner('Exception detected on NA-4471 — customer notified automatically. No manual intervention needed.', 'resolved', 'good');
+      setBanner('Exception detected on NA-4471. Customer notified automatically. No manual intervention needed.', 'resolved', 'good');
       counters.hidden = false;
       countUp(numSavings, 100000, '$', '+');
       countUp(numHours, 400, '', '+');
@@ -457,7 +457,7 @@
 
     setBanner('Shipment NA-4471 approaching port of entry…', 'idle');
     stormTimers.push(setTimeout(function(){
-      setBanner('Exception detected — missing customs document. Risk: port delay + fine.', 'alert', 'warn');
+      setBanner('Exception detected: missing customs document. Risk: port delay + fine.', 'alert', 'warn');
     }, 700));
     stormTimers.push(setTimeout(function(){
       setBanner('Customer notified automatically. Zero manual hours spent on this exception.', 'resolved', 'good');

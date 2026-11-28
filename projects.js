@@ -42,7 +42,7 @@ const projectsData = {
     <li><strong>Situation:</strong> CX lacked a clear operational view of middle-mile performance, making it hard to understand delivery delays and customer impact.</li>
     <li><strong>Task:</strong> Highlight transit delays, link them to contractual expectations, and identify lanes causing revenue loss.</li>
     <li><strong>Action:</strong> Built analytics tracking lane-level performance, comparing actuals vs contractual commitments, and identifying recurring delay patterns.</li>
-    <li><strong>Result:</strong> <strong>Immediate impact</strong> — identified chronically late lanes, enabling decisions to adjust or remove underperforming lanes.</li>
+    <li><strong>Result:</strong> <strong>Immediate impact</strong>: identified chronically late lanes, enabling decisions to adjust or remove underperforming lanes.</li>
   </ul>
 
   <h3>Technical Overview</h3>
@@ -94,8 +94,8 @@ const projectsData = {
   <ul class="bullets">
     <li><strong>Situation:</strong> Program and performance reporting needed a central place for products/programs and common KPIs to support monthly and ad-hoc decision-making.</li>
     <li><strong>Task:</strong> Create a structured marketplace of KPI views with consistent definitions and reusable relationships across key entities.</li>
-    <li><strong>Action:</strong> Built a curated KPI marketplace and implemented an <strong>ER model</strong> to maintain relationships between customers, colleagues, products/programs, and KPI metrics—making KPI definitions reusable and governed.</li>
-    <li><strong>Result:</strong> Became the primary analytics layer for program reporting, cutting ad-hoc analysis requests and enabling consistent KPI reviews across product and leadership teams — a single governed source for all supply-chain performance metrics.</li>
+    <li><strong>Action:</strong> Built a curated KPI marketplace and implemented an <strong>ER model</strong> to maintain relationships between customers, colleagues, products/programs, and KPI metrics, making KPI definitions reusable and governed.</li>
+    <li><strong>Result:</strong> Became the primary analytics layer for program reporting, cutting ad-hoc analysis requests and enabling consistent KPI reviews across product and leadership teams, a single governed source for all supply-chain performance metrics.</li>
   </ul>
 
   <h3>Technical Overview</h3>
@@ -129,7 +129,7 @@ const projectsData = {
   <div class="tagrow"><span>Azure Databricks</span><span>ADLS Gen2</span><span>Delta Lake</span><span>Key Vault</span><span>Environment Strategy</span></div>
 
   <h3>What I had to learn</h3>
-  <p>Balancing governance with flexibility—designing standards teams can follow without slowing delivery.</p>
+  <p>Balancing governance with flexibility: designing standards teams can follow without slowing delivery.</p>
 
   <h3>Challenge I liked/hated</h3>
   <p><strong>Liked:</strong> Turning scattered practices into a clear platform blueprint. <strong>Hated:</strong> Untangling legacy structures that lacked consistent conventions.</p>
@@ -153,7 +153,7 @@ const projectsData = {
     <li><strong>Situation:</strong> Arriving shipments often had operational exceptions that were not consistently communicated to customers in time, leading to port delays, financial penalties, and movement disruptions.</li>
     <li><strong>Task:</strong> Use data rules to detect shipment exceptions early and automatically inform customers, enabling smoother transitions and reduced operational risk.</li>
     <li><strong>Action:</strong> Built a rule-based automation that applies exception rules to shipment data, identifies potential issues before arrival, and sends proactive customer communications.</li>
-    <li><strong>Result:</strong> Prevented port delays and fines across North America, saving an estimated <strong>$100K+/year</strong> and eliminating <strong>400+ hours</strong> of manual exception handling annually — shifting the team from reactive firefighting to proactive customer communication.</li>
+    <li><strong>Result:</strong> Prevented port delays and fines across North America, saving an estimated <strong>$100K+/year</strong> and eliminating <strong>400+ hours</strong> of manual exception handling annually, shifting the team from reactive firefighting to proactive customer communication.</li>
   </ul>
 
   <h3>Technical Overview</h3>
@@ -179,7 +179,7 @@ const projectsData = {
   <ul class="bullets">
     <li><strong>Situation:</strong> Multiple projects required repeated integrations with Microsoft services (SharePoint, Power BI, SQL, email), causing duplicated effort and inconsistent implementation patterns.</li>
     <li><strong>Task:</strong> Create a reusable toolkit that simplifies common operations and standardizes how integrations are handled across projects.</li>
-    <li><strong>Action:</strong> Packaged a Python toolkit with modules for SharePoint publishing/archival, Power BI operations (status checks + post-pipeline refresh triggers), SendGrid email automation, and SQL helpers—centralizing authentication, retries, and logging.</li>
+    <li><strong>Action:</strong> Packaged a Python toolkit with modules for SharePoint publishing/archival, Power BI operations (status checks + post-pipeline refresh triggers), SendGrid email automation, and SQL helpers, centralizing authentication, retries, and logging.</li>
     <li><strong>Result:</strong> Faster project delivery and less “reinvent the wheel” scripting across analytics and automation solutions.</li>
   </ul>
 
@@ -217,7 +217,7 @@ const projectsData = {
   <p>Structuring GraphQL queries for the right data shapes and designing outputs that remain stable as reporting needs evolve.</p>
 
   <h3>Challenge I liked/hated</h3>
-  <p><strong>Liked:</strong> The precision of GraphQL—pulling exactly the fields needed for performance reporting. <strong>Hated:</strong> Pagination limitations across APIs and understanding how different objects/schemas are linked together.</p>
+  <p><strong>Liked:</strong> The precision of GraphQL: pulling exactly the fields needed for performance reporting. <strong>Hated:</strong> Pagination limitations across APIs and understanding how different objects/schemas are linked together.</p>
 </section>`
   },
 
@@ -250,7 +250,7 @@ const projectsData = {
   {
     id: "cx-intelligence-platform",
     name: "CX Intelligence Platform",
-    summary: "A self-built workspace of AI-assisted (\"vibe coded\") internal apps for the CX organization — KPI feedback, initiative tracking, customer mapping, and retention-risk signals in one place.",
+    summary: "A self-built workspace of AI-assisted (\"vibe coded\") internal apps for the CX organization: KPI feedback, initiative tracking, customer mapping, and retention-risk signals in one place.",
     outcomes: ["5 apps shipped and live", "Replaced manual Power App mapping", "Single connected CX workspace"],
     stack: ["AI-assisted (\"vibe coded\") development", "Internal web apps"],
     details: `
@@ -260,7 +260,7 @@ const projectsData = {
     <li><strong>Situation:</strong> CX teams across North America tracked KPI feedback, tactical initiatives, customer-to-org mapping, and retention risk across scattered spreadsheets and a manual Power App process, with no single connected place to work from.</li>
     <li><strong>Task:</strong> Build and ship a workspace of purpose-built apps covering the recurring operational gaps the team kept running into, moving fast as a single builder using AI-assisted development.</li>
     <li><strong>Action:</strong> Designed and shipped a workspace of five live apps, including <strong>Performance Feedback</strong> (KPI-linked comments tied to operating model meetings, with full review history per metric), <strong>CX TIP</strong> (tactical initiatives tracked from open to closed with clear ownership), <strong>Voice of the Customer &amp; Retention Risk</strong> (customer sentiment, retention risk, and churn/downtrade signals), and <strong>NAM CX Mapping</strong> (consolidated customer-to-org mapping, replacing a manual Power App process).</li>
-    <li><strong>Result:</strong> Five apps live and in active day-to-day use across the CX organization, replacing manual spreadsheet and Power App workflows with one connected workspace — built and shipped solo using AI-assisted ("vibe coded") development.</li>
+    <li><strong>Result:</strong> Five apps live and in active day-to-day use across the CX organization, replacing manual spreadsheet and Power App workflows with one connected workspace, built and shipped solo using AI-assisted ("vibe coded") development.</li>
   </ul>
 
   <h3>Technical Overview</h3>
@@ -279,7 +279,7 @@ const projectsData = {
     {
       id: "customer-temperature",
       name: "Voice of the Customer & Retention Risk",
-      summary: "Daily CX sentiment, retention-risk, and churn/downtrade signals surfaced from frontline feedback via topic clustering — now part of the CX Intelligence Platform workspace.",
+      summary: "Daily CX sentiment, retention-risk, and churn/downtrade signals surfaced from frontline feedback via topic clustering, now part of the CX Intelligence Platform workspace.",
       outcomes: ["Proactive risk spotting","Theme-level rollups","Retention-risk visibility"],
       stack: ["App (feedback capture)","Topic clustering","Analytics"],
       details: `
