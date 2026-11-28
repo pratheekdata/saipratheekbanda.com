@@ -406,6 +406,7 @@ section[data-leg]{scroll-margin-top:3.5rem}
 .delivery-crate.is-open .d-door.r{ transform:rotateY(100deg) }
 @media (prefers-reduced-motion: reduce){ .d-door{ transition:none } }
 .delivery-inside{ position:absolute; inset:8px; background:var(--ink); display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-size:.78rem; color:var(--dim); text-align:center; padding:1rem }
+.delivery-crate.is-open .delivery-inside{ font-family:var(--font-display); font-weight:800; font-size:1.3rem; letter-spacing:.02em; color:var(--brine); text-transform:uppercase }
 .contact-grid{ display:flex; gap:.8rem; justify-content:center; flex-wrap:wrap; margin-top:1rem }
 
 /* ---------- manifest (plain fallback) ---------- */

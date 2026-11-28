@@ -529,7 +529,7 @@
   crate.addEventListener('click', function(){
     var open = crate.classList.toggle('is-open');
     crate.setAttribute('aria-expanded', open ? 'true' : 'false');
-    crate.querySelector('.delivery-inside').textContent = open ? '' : 'Tap to open';
+    crate.querySelector('.delivery-inside').textContent = open ? 'Delivered ✓' : 'Tap to open';
     if (open) { contactGrid.hidden = false; contactGrid.classList.add('is-seen'); }
     else contactGrid.hidden = true;
   });
