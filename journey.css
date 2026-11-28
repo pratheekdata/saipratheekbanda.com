@@ -109,7 +109,7 @@ section[data-leg]{scroll-margin-top:3.5rem}
 
 /* ---------- mobile "next section" jump button ---------- */
 .next-leg-btn{
-  display:none;
+  display:inline-flex;
   position:fixed; left:50%; bottom:3.5rem; z-index:66;
   transform:translateX(-50%);
   align-items:center; gap:.35rem;
@@ -122,7 +122,6 @@ section[data-leg]{scroll-margin-top:3.5rem}
 }
 .next-leg-btn.is-on{opacity:1; pointer-events:auto}
 .next-leg-btn:hover, .next-leg-btn:focus-visible{ color:var(--signal); border-color:var(--signal-dim) }
-@media (max-width:760px){ .next-leg-btn{ display:inline-flex } }
 
 /* ---------- generic reveal: visible at rest; is-seen only adds a settle-in nudge ---------- */
 .reveal{opacity:1; transform:none; transition:transform .5s ease}
