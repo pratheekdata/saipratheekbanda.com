@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>I'm not a web developer. I shipped five apps with AI anyway. | Sai Pratheek Banda</title>
+  <meta name="description" content="What happened when a data engineer built web apps with AI: an easy backend, a stubborn UI, and one small change that broke the whole table." />
+  <link rel="canonical" href="https://saipratheekbanda.com/blog-five-apps-with-ai.html" />
+  <meta name="theme-color" content="#0a66c2" />
+  <meta property="og:title" content="I&#x27;m not a web developer. I shipped five apps with AI anyway." />
+  <meta property="og:description" content="What happened when a data engineer built web apps with AI: an easy backend, a stubborn UI, and one small change that broke the whole table." />
+  <meta property="og:image" content="https://saipratheekbanda.com/assets/og-image.png" />
+  <meta property="og:url" content="https://saipratheekbanda.com/blog-five-apps-with-ai.html" />
+  <meta property="og:type" content="article" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- Google Analytics 4 -->
+  <script src="/notrack.js"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KSQ064FQ5T"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KSQ064FQ5T');</script>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="blog.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "I'm not a web developer. I shipped five apps with AI anyway.", "description": "What happened when a data engineer built web apps with AI: an easy backend, a stubborn UI, and one small change that broke the whole table.", "datePublished": "2026-12-16", "author": {"@type": "Person", "@id": "https://saipratheekbanda.com/#person", "name": "Sai Pratheek Banda", "url": "https://saipratheekbanda.com/"}, "mainEntityOfPage": "https://saipratheekbanda.com/blog-five-apps-with-ai.html", "image": "https://saipratheekbanda.com/assets/og-image.png"}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Primary">
+      <a class="brand" href="index.html" aria-label="Home">SPB</a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+      <ul id="menu" class="menu">
+        <li>
+          <!-- 2-position theme toggle: Light ⇄ Dark (Auto by default; long-press to reset Auto) -->
+          <div class="theme-toggle2" id="theme-toggle2" role="switch" aria-checked="false" title="Click to toggle Light/Dark. Long-press to reset Auto.">
+            <span class="icon sun" aria-hidden="true">☀️</span>
+            <span class="thumb" aria-hidden="true"></span>
+            <span class="icon moon" aria-hidden="true">🌙</span>
+          </div>
+        </li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="journey.html">Journey</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a class="btn small" href="resume.html">Résumé</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="container blog">
+    <article class="post">
+      <a class="text-link" href="blog.html">← All posts</a>
+      <h1>I'm not a web developer. I shipped five apps with AI anyway.</h1>
+      <p class="post-meta">By Sai Pratheek Banda · <time datetime="2026-12-16">December 16, 2026</time> · 3 min read</p>
+      <p class="post-meta">Project: <a href="projects.html#cx-intelligence-platform">CX Intelligence Platform</a></p>
+
+<div class="txt">
+<p>The first app was the hardest. Not because the idea was fuzzy. I knew exactly what I wanted. I just couldn't read half of what was being built for me.</p>
+<p>I'm a data person. Give me a pipeline or a SQL model and I know where to look when it breaks. A web app was different. When something went wrong on screen, I had to understand the code before I could even describe the problem.</p>
+<h3>The idea was simple</h3>
+<p>Our team was moving to a new way of reviewing performance, built around a bowler chart. If you haven't met one, it's a grid that compares each KPI with its target, month by month. Green means you hit it. Red means you missed.</p>
+<p>The colors are the easy part. A red box only helps if someone writes down what went wrong and what happens next. So the app brought all the KPIs into one place and kept both beside the numbers: a remark on the miss, and the action plan to fix it.</p></div>
+<figure class="bowl"><div class="scroll" tabindex="0" role="region" aria-label="Sample bowler chart, scrolls sideways"><table><thead><tr><th scope="col">KPI (target)</th><th scope="col">Jan</th><th scope="col">Feb</th><th scope="col">Mar</th><th scope="col">Apr</th><th scope="col">May</th><th scope="col">Jun</th><th scope="col">Jul</th><th scope="col">Aug</th><th scope="col">Sep</th><th scope="col">Oct</th><th scope="col">Nov</th><th scope="col">Dec</th></tr></thead><tbody><tr><th scope="row">Replies on time (90%)</th><td class="ok">92%</td><td class="ok">91%</td><td class="no">84% miss</td><td class="no">88% miss</td><td class="ok">91%</td><td class="ok">93%</td><td class="ok">92%</td><td class="ok">94%</td><td class="ok">91%</td><td class="ok">90%</td><td class="ok">93%</td><td class="ok">95%</td></tr><tr><th scope="row">Cases closed in 2 days (80%)</th><td class="no">77% miss</td><td class="ok">81%</td><td class="ok">83%</td><td class="ok">82%</td><td class="ok">84%</td><td class="no">79% miss</td><td class="ok">83%</td><td class="ok">85%</td><td class="ok">86%</td><td class="ok">84%</td><td class="ok">87%</td><td class="ok">88%</td></tr></tbody></table></div><dl><dt>Remark for March: what went wrong</dt><dd>A new shared inbox had no owner for the first two weeks.</dd><dt>Action plan</dt><dd>Name an owner and a backup, then check again in April.</dd></dl><figcaption>Made-up example showing one remark, not company data. Scroll it sideways: the KPI names stay put. Remember that for later.</figcaption></figure>
+<div class="txt">
+<h3>The backend was the easy part</h3>
+<p>This surprised me. Building the backend with AI was quick and efficient. I described what I needed and, most of the time, I got it.</p>
+<p>The screen was another story. The UI confused the AI again and again, even when I was very specific. I think that's because a backend gives you an answer you can check, while a screen has to look and feel right, and "right" is hard to put into words.</p>
+<h3>Fix one thing, break another</h3>
+<p>The AI's worst habit was deploying code it hadn't tested. It would tell me a change was done, and I'd find out otherwise by opening the app.</p>
+<p>Often it created its own problems. The one I remember best was the bowler chart itself. With a column for every month, the table was too wide for the screen, so I asked for what Excel users know as freeze panes: keep the columns on the left still while the months scroll.</p>
+<p>It sounds like one small change. The AI locked the left side, and the scrolling stopped working. Then the columns on the right broke too. I had asked for one thing to stay still, and now nothing moved the way it should.</p>
+<p>Part of the trouble was that I didn't know what to call it. Depending on the tool, it's frozen, pinned, fixed or sticky columns.</p>
+<p>We did get there in the end. The left side stays put now and the months scroll past it. It just took far more than one small change.</p>
+<h3>What I'd tell you before you start</h3>
+<p><b>Learn the name of the thing.</b> If you don't know it, describe what you see and ask the AI what it's called before you ask it to build.</p>
+<p><b>Ask for one change at a time.</b> When something breaks, you'll know what caused it.</p>
+<p><b>Say what must not change.</b> It matters as much as saying what should.</p>
+<p><b>Don't accept "done" without proof.</b> Make the AI test the change, and the things around it, before anything goes live.</p>
+<p><b>For screens, show instead of describing.</b> A screenshot with the problem circled can beat a paragraph of instructions.</p>
+<p>The app went live, and four more followed. I'm still not a web developer. But I knew the problem better than any tool did, and that turned out to be the part AI couldn't do for me.</p>
+<p class="take">AI can write the app. You still have to know what it's for, and check that it works.</p></div>
+      <nav class="post-next" aria-label="More"><a href="blog-rules-from-experts.html">Read next: The rules came from the experts. My job was to remember.</a><a href="index.html#contact">Get in touch</a></nav>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <small>© <span id="year"></span> Sai Pratheek Banda • <a href="/">saipratheekbanda.com</a></small>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

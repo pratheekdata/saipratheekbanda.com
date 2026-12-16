@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The rules came from the experts. My job was to remember. | Sai Pratheek Banda</title>
+  <meta name="description" content="How a shipment alert system ran on rules agreed by subject matter experts, with a record of every email. Includes a small Python helper." />
+  <link rel="canonical" href="https://saipratheekbanda.com/blog-rules-from-experts.html" />
+  <meta name="theme-color" content="#0a66c2" />
+  <meta property="og:title" content="The rules came from the experts. My job was to remember." />
+  <meta property="og:description" content="How a shipment alert system ran on rules agreed by subject matter experts, with a record of every email. Includes a small Python helper." />
+  <meta property="og:image" content="https://saipratheekbanda.com/assets/og-image.png" />
+  <meta property="og:url" content="https://saipratheekbanda.com/blog-rules-from-experts.html" />
+  <meta property="og:type" content="article" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- Google Analytics 4 -->
+  <script src="/notrack.js"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-KSQ064FQ5T"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KSQ064FQ5T');</script>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="blog.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "The rules came from the experts. My job was to remember.", "description": "How a shipment alert system ran on rules agreed by subject matter experts, with a record of every email. Includes a small Python helper.", "datePublished": "2026-12-16", "author": {"@type": "Person", "@id": "https://saipratheekbanda.com/#person", "name": "Sai Pratheek Banda", "url": "https://saipratheekbanda.com/"}, "mainEntityOfPage": "https://saipratheekbanda.com/blog-rules-from-experts.html", "image": "https://saipratheekbanda.com/assets/og-image.png"}</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Primary">
+      <a class="brand" href="index.html" aria-label="Home">SPB</a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+      <ul id="menu" class="menu">
+        <li>
+          <!-- 2-position theme toggle: Light ⇄ Dark (Auto by default; long-press to reset Auto) -->
+          <div class="theme-toggle2" id="theme-toggle2" role="switch" aria-checked="false" title="Click to toggle Light/Dark. Long-press to reset Auto.">
+            <span class="icon sun" aria-hidden="true">☀️</span>
+            <span class="thumb" aria-hidden="true"></span>
+            <span class="icon moon" aria-hidden="true">🌙</span>
+          </div>
+        </li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="journey.html">Journey</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+        <li><a class="btn small" href="resume.html">Résumé</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="container blog">
+    <article class="post">
+      <a class="text-link" href="blog.html">← All posts</a>
+      <h1>The rules came from the experts. My job was to remember.</h1>
+      <p class="post-meta">By Sai Pratheek Banda · <time datetime="2026-12-16">December 16, 2026</time> · 1 min read</p>
+      <p class="post-meta">Project: <a href="projects.html#exception-notifier-na">Exception Notifier, 2021</a></p>
+<div class="txt">
+<p>The Exception Notifier had a simple job: spot a shipment heading for trouble and tell the customer before it became a fine or a delay. The clever part wasn't the code. It was the rules, and those weren't mine.</p>
+<p>Subject matter experts across the US, Canada and Mexico worked together to agree on them. What counts as an exception? When is it worth telling a customer? They knew the answers from doing the work. I turned what they agreed on into something that could run by itself.</p>
+<p>My side of the deal was memory. We kept track of every email we sent and the information in it. If anyone asked "did we tell them, and what did we say?", there was a record to check.</p>
+<p>A record like that has a second use: it can stop the same alert going out twice when a job is rerun. Here is a small version of the idea.</p></div><div class="code"><button type="button" aria-label="Copy code for The rules came from the experts. My job was to remember.">Copy</button><pre><code>import sqlite3
+from datetime import datetime, timezone
+
+def notify_once(db, shipment_id, rule, message, send):
+    &quot;&quot;&quot;Send one alert per shipment and rule, and keep a record of it.&quot;&quot;&quot;
+    db.execute(&quot;&quot;&quot;CREATE TABLE IF NOT EXISTS alerts (
+        shipment_id TEXT, rule TEXT, message TEXT, sent_at TEXT,
+        PRIMARY KEY (shipment_id, rule))&quot;&quot;&quot;)
+    claimed = db.execute(
+        &quot;INSERT OR IGNORE INTO alerts VALUES (?, ?, ?, NULL)&quot;,
+        (shipment_id, rule, message),
+    ).rowcount
+    db.commit()
+    if not claimed:
+        return False          # already on record, so don&#x27;t send again
+
+    send(message)
+    db.execute(
+        &quot;UPDATE alerts SET sent_at = ? WHERE shipment_id = ? AND rule = ?&quot;,
+        (datetime.now(timezone.utc).isoformat(), shipment_id, rule),
+    )
+    db.commit()
+    return True</code></pre></div><div class="txt">
+<p>The database allows one row per shipment and rule. The message is saved before the email goes out, and the time is added after. If the job crashes in between, the row has no time on it, so a person can look at it and decide what to do.</p>
+<p>The rules don't appear in this code at all, and that's deliberate. The experts own what the rules say. The code only promises to apply them once and write down what happened.</p>
+<p class="take">Let the people who know the work write the rules. Let the system keep the record.</p></div>
+      <nav class="post-next" aria-label="More"><a href="blog-five-apps-with-ai.html">Read next: I'm not a web developer. I shipped five apps with AI anyway.</a><a href="index.html#contact">Get in touch</a></nav>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <small>© <span id="year"></span> Sai Pratheek Banda • <a href="/">saipratheekbanda.com</a></small>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+  <script src="blog.js"></script>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
