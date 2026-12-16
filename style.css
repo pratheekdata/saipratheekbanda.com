@@ -171,6 +171,7 @@ a:hover { text-decoration: underline; }
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; text-align: center; }
   .hero-media { order: -1; }
+  .hero .ctas { justify-content: center; }
   .menu-btn { display: inline-block; background: transparent; border: 1px solid color-mix(in oklab, var(--text) 15%, transparent); padding: .4rem .7rem; border-radius: 10px; }
   .menu { display: none; position: absolute; right: 4%; top: 56px; background: var(--bg); padding: .75rem; border-radius: 12px; border: 1px solid color-mix(in oklab, var(--text) 10%, transparent); }
   .menu.show { display: grid; gap: .5rem; }
