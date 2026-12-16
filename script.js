@@ -1,3 +1,10 @@
+// localStorage throws when the browser blocks site data, so never let it stop the page
+const siteStore = {
+  get(k)    { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch { /* not remembered */ } },
+  remove(k) { try { localStorage.removeItem(k); } catch { /* nothing to clear */ } }
+};
+
 // ---- 2-position THEME TOGGLE: Auto by default; click toggles Light/Dark; long-press resets Auto ----
 (function () {
   const KEY = "theme-preference";         // "auto" | "light" | "dark"
@@ -5,10 +12,8 @@
   const mql  = window.matchMedia("(prefers-color-scheme: dark)");
   const el   = document.getElementById("theme-toggle2");
 
-  if (!el) return;
-
   function effectiveIsDark() {
-    const pref = localStorage.getItem(KEY) || "auto";
+    const pref = getPref();
     if (pref === "dark")  return true;
     if (pref === "light") return false;
     return mql.matches; // auto => follow system
@@ -23,19 +28,27 @@
       html.removeAttribute("data-theme"); // auto
     }
 
+    if (!el) return; // pages without the toggle still follow the saved theme
     const isDark = effectiveIsDark();
     el.dataset.state = isDark ? "dark" : "light";
     el.setAttribute("aria-checked", String(isDark));
   }
 
-  function getPref() { return localStorage.getItem(KEY) || "auto"; }
-  function setPref(v) { localStorage.setItem(KEY, v); apply(v); }
+  let current = siteStore.get(KEY) || "auto";
+  function getPref() { return current; }
+  function setPref(v) { current = v; siteStore.set(KEY, v); apply(v); }
 
   apply(getPref());
 
   mql.addEventListener?.("change", () => { if (getPref()==="auto") apply("auto"); });
 
+  if (!el) return;
+  el.tabIndex = 0;
+  el.setAttribute("aria-label", "Dark theme");
+
+  let longPressed = false;
   el.addEventListener("click", () => {
+    if (longPressed) { longPressed = false; return; } // the press already reset to Auto
     const pref = getPref();
     if (pref === "auto") {
       setPref(effectiveIsDark() ? "light" : "dark");
@@ -49,7 +62,7 @@
   });
 
   let pressTimer = null;
-  const startPress = () => { pressTimer = setTimeout(() => setPref("auto"), 600); };
+  const startPress = () => { longPressed = false; pressTimer = setTimeout(() => { longPressed = true; setPref("auto"); }, 600); };
   const endPress = () => { if (pressTimer) clearTimeout(pressTimer); pressTimer = null; };
 
   el.addEventListener("pointerdown", startPress);
@@ -132,7 +145,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
 // ---- Scroll reveal (IntersectionObserver, fires once per element) ----
 (function () {
-  if (!('IntersectionObserver' in window)) return;
+  if (!('IntersectionObserver' in window)) {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+    return;
+  }
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(e => {
       if (e.isIntersecting) {

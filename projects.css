@@ -9,7 +9,7 @@
    -------------------------- */
 .projects {
   display: grid;
-  grid-template-columns: 280px 1fr;
+  grid-template-columns: 280px minmax(0, 1fr);
   gap: 1.25rem;
   padding: 1.25rem 0 2rem;
 }
@@ -33,7 +33,8 @@
 
 /* Responsive adjustments */
 @media (max-width: 900px) {
-  .projects { grid-template-columns: 1fr; }
+  .projects { grid-template-columns: minmax(0, 1fr); }
+  .ov-row .ov-name { white-space: normal; }
   .sidebar { position: static; max-height: none; overflow: visible; }
   #side-nav { overflow: visible; }
 }
@@ -526,4 +527,12 @@
 
 @media (max-width: 900px) {
   .ov-stack { display: none; }
+  .sidebar { position: static; max-height: none; overflow: visible; } /* show every category */
+  #side-nav { overflow: visible; }
+  .content { scroll-margin-top: 112px; } /* clear the sticky header + Browse bar */
+  .content code { overflow-wrap: anywhere; }
 }
+
+.no-matches { color: var(--muted); font-size: .9rem; margin: .7rem 0; }
+.theme-toggle2:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+#project-content:focus { outline: none; } /* focused by script for screen readers, not a control */

@@ -34,7 +34,7 @@ jobs:
           from datetime import datetime, timezone
           from xml.dom import minidom
           from zoneinfo import ZoneInfo
-          import os, xml.etree.ElementTree as ET
+          import os, subprocess, xml.etree.ElementTree as ET
 
           BASE_URL = (os.environ.get("BASE_URL") or "https://saipratheekbanda.com").rstrip("/")
           ROOT = Path.cwd()
@@ -66,13 +66,14 @@ jobs:
           # Today in New York
           today_nyc = datetime.now(NYC).date()
 
-          # Other pages/assets with file mtimes as lastmod
+          # Other pages/assets with their last commit date as lastmod
+          # (file mtimes are just the checkout time on a runner)
           for p in files:
               rel = "/" + str(p.relative_to(ROOT)).replace("\\", "/")
 
-              # Convert file mtime to New York local date and clamp to today
-              mtime_utc = datetime.fromtimestamp(p.stat().st_mtime, tz=timezone.utc)
-              lastmod_local_date = mtime_utc.astimezone(NYC).date()
+              # Convert commit time to New York local date and clamp to today
+              committed = int(subprocess.check_output(["git", "log", "-1", "--format=%ct", "--", str(p)], text=True))
+              lastmod_local_date = datetime.fromtimestamp(committed, tz=timezone.utc).astimezone(NYC).date()
               if lastmod_local_date > today_nyc:
                   lastmod_local_date = today_nyc
               lastmod_str = lastmod_local_date.strftime("%Y-%m-%d")
