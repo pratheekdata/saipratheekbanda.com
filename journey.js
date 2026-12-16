@@ -276,6 +276,15 @@
   overlay.addEventListener('click', function(e){ if (e.target === overlay) closeModal(); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && overlay.classList.contains('is-open')) closeModal(); });
 
+  // keep Tab inside the open popup
+  overlay.addEventListener('keydown', function(e){
+    if (e.key !== 'Tab') return;
+    var f = overlay.querySelectorAll('button, a[href]');
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+
   // ========== skills ==========
   var skillsWrap = document.getElementById('skills-wrap');
   SKILLS.forEach(function(s){
@@ -471,7 +480,7 @@
     banner.innerHTML = ic + '<span>' + text + '</span>';
   }
   function countUp(elx, target, prefix, suffix, duration){
-    if (reduceMotion) { elx.textContent = prefix + target + suffix; return; }
+    if (reduceMotion) { elx.textContent = prefix + target.toLocaleString() + suffix; return; }
     var start = null;
     function step(ts){
       if (!start) start = ts;
@@ -521,7 +530,7 @@
     stormResetBtn.hidden = true;
   }
   stormRunBtn.addEventListener('click', runStorm);
-  stormResetBtn.addEventListener('click', resetStorm);
+  stormResetBtn.addEventListener('click', function(){ resetStorm(); runStorm(); stormRunBtn.focus(); });
 
   // ========== delivery doors ==========
   var crate = document.getElementById('delivery-crate');

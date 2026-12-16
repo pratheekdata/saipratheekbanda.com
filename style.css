@@ -4,9 +4,12 @@ html[data-theme="light"] {
   --text: #111827;
   --muted: #6b7280;
   --card: #f8fafc;
+  --brand: #0a66c2;
   --brand-ghost: #e6f0fb;
+  color-scheme: light;
 }
 html[data-theme="dark"] {
+  color-scheme: dark;
   --bg: #0b0f14;
   --text: #e5e7eb;
   --muted: #9ca3af;
@@ -26,6 +29,7 @@ html[data-theme="dark"] {
 .theme-btn:hover { background: var(--brand-ghost); }
 
 :root {
+  color-scheme: light dark;
   --bg: #ffffff;
   --text: #111827;
   --muted: #6b7280;
@@ -172,7 +176,7 @@ a:hover { text-decoration: underline; }
   .hero { grid-template-columns: 1fr; text-align: center; }
   .hero-media { order: -1; }
   .hero .ctas { justify-content: center; }
-  .menu-btn { display: inline-block; background: transparent; border: 1px solid color-mix(in oklab, var(--text) 15%, transparent); padding: .4rem .7rem; border-radius: 10px; }
+  .menu-btn { display: inline-block; color: var(--text); background: transparent; border: 1px solid color-mix(in oklab, var(--text) 15%, transparent); padding: .4rem .7rem; border-radius: 10px; }
   .menu { display: none; position: absolute; right: 4%; top: 56px; background: var(--bg); padding: .75rem; border-radius: 12px; border: 1px solid color-mix(in oklab, var(--text) 10%, transparent); }
   .menu.show { display: grid; gap: .5rem; }
 }
@@ -383,6 +387,8 @@ html { overflow-x: hidden; }
     width: 100%;
     margin: 0;
   }
+  /* drop the above/below offsets; iOS Safari resolves their 50% and overlaps the cards */
+  .h-item:nth-child(n) .h-card{ top: auto; bottom: auto; }
   .h-card::after{
     display: none;                /* node already touches the rail */
   }
@@ -597,8 +603,8 @@ html { overflow-x: hidden; }
   min-height: 1.4em;
 }
 
-/* ===== Scroll reveal animations ===== */
-@media (prefers-reduced-motion: no-preference) {
+/* ===== Scroll reveal animations (content stays visible when scripts are off) ===== */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   .reveal {
     opacity: 0;
     transform: translateY(24px);

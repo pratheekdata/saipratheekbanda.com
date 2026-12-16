@@ -424,14 +424,21 @@ const resetBtn         = document.getElementById('reset-sidebar');  // in settin
 const sidebarEl        = document.querySelector('.sidebar');
 
 // ---------- State persistence ----------
+// localStorage throws when the browser blocks site data, so never let it stop the page
+const projStore = {
+  get(k)    { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch { /* not remembered */ } },
+  remove(k) { try { localStorage.removeItem(k); } catch { /* nothing to clear */ } }
+};
+
 const LS_SIDEBAR_OPEN = "proj-acc-open"; // map { categoryName: boolean }
 const LS_COMPACT      = "proj-compact";  // "1" | "0"
 
 const loadOpenMap = () => {
-  try { return JSON.parse(localStorage.getItem(LS_SIDEBAR_OPEN) || "{}"); }
+  try { return JSON.parse(projStore.get(LS_SIDEBAR_OPEN) || "{}"); }
   catch { return {}; }
 };
-const saveOpenMap = (map) => localStorage.setItem(LS_SIDEBAR_OPEN, JSON.stringify(map));
+const saveOpenMap = (map) => projStore.set(LS_SIDEBAR_OPEN, JSON.stringify(map));
 
 // ---------- Helpers ----------
 const slugify = s => s.toLowerCase()
@@ -534,7 +541,7 @@ function updateCompactLabel(on = sidebarEl.classList.contains('compact')) {
 
 function setCompact(on) {
   sidebarEl.classList.toggle('compact', on);
-  localStorage.setItem(LS_COMPACT, on ? "1" : "0");
+  projStore.set(LS_COMPACT, on ? "1" : "0");
   updateCompactLabel(on);
   // Debug logs removed - behavior is stable
 }
@@ -542,6 +549,8 @@ function setCompact(on) {
 // ---------- Build sidebar with accordions ----------
 function buildSidebar() {
   const openMap = loadOpenMap();
+  // First visit: start with everything open, except on phones where the list is long
+  const openByDefault = projStore.get(LS_SIDEBAR_OPEN) === null && window.innerWidth > 900;
   sideNavEl.innerHTML = "";
 
   Object.entries(projectsData).forEach(([group, items]) => {
@@ -552,7 +561,7 @@ function buildSidebar() {
 
     const det = document.createElement('details');
     det.className = "acc";
-    if (openMap[group]) det.setAttribute('open','');
+    if (openByDefault || openMap[group]) det.setAttribute('open','');
 
     const sum = document.createElement('summary');
 
@@ -683,13 +692,15 @@ function renderProject(id) {
     </article>
   `;
 
-  // Scroll content into view if user is scrolled past it
+  // Bring the project into view when it is above the header or further down the page (phones)
   const rect = contentEl.getBoundingClientRect();
-  if (rect.top < 88) {
+  if (window.innerWidth <= 900) {
+    contentEl.scrollIntoView({ block: 'start' });
+  } else if (rect.top < 88) {
     window.scrollTo({ top: window.scrollY + rect.top - 88, behavior: 'smooth' });
   }
 
-  contentEl.focus();
+  contentEl.focus({ preventScroll: true });
   highlightActive();
 
   // Ensure its category is expanded
@@ -737,7 +748,7 @@ function buildStackFilter() {
     </summary>
     <div class="stack-filter-wrap" role="group" aria-label="Filter by technology">
       ${allStacks.map(s =>
-        `<button class="stack-pill" data-stack="${s}" type="button">${s}</button>`
+        `<button class="stack-pill" data-stack="${s.replace(/"/g, '&quot;')}" type="button" aria-pressed="false">${s}</button>`
       ).join('')}
     </div>`;
 
@@ -751,9 +762,11 @@ function buildStackFilter() {
     if (activeStackFilters.has(stack)) {
       activeStackFilters.delete(stack);
       pill.classList.remove('active');
+      pill.setAttribute('aria-pressed', 'false');
     } else {
       activeStackFilters.add(stack);
       pill.classList.add('active');
+      pill.setAttribute('aria-pressed', 'true');
     }
     const badge = document.getElementById('stack-active-count');
     if (badge) {
@@ -768,6 +781,7 @@ function buildStackFilter() {
 function applyFilters() {
   const q = searchEl?.value.trim().toLowerCase() || '';
   const stacks = [...activeStackFilters];
+  let total = 0;
 
   document.querySelectorAll('.side-group').forEach(groupEl => {
     let matches = 0;
@@ -781,12 +795,23 @@ function applyFilters() {
       a.parentElement.style.display = hit ? '' : 'none';
       if (hit) matches++;
     });
+    total += matches;
     const count = groupEl.querySelector('.count');
     if (count) count.textContent = matches;
     groupEl.style.display = matches ? '' : 'none';
     const det = groupEl.querySelector('.acc');
     if (det && matches) det.open = true;
   });
+
+  let empty = sideNavEl.querySelector('.no-matches');
+  if (!empty) {
+    empty = document.createElement('p');
+    empty.className = 'no-matches';
+    empty.setAttribute('role', 'status');
+    sideNavEl.appendChild(empty);
+  }
+  empty.textContent = total ? '' : 'No projects match. Try another search or filter.';
+  empty.hidden = total > 0;
 
   updateToggleAllLabel();
 }
@@ -890,8 +915,8 @@ gearToggleCompactBtn?.addEventListener('click', (e) => {
 
 // Reset sidebar states
 resetBtn?.addEventListener('click', () => {
-  localStorage.removeItem(LS_SIDEBAR_OPEN);
-  localStorage.removeItem(LS_COMPACT);
+  projStore.remove(LS_SIDEBAR_OPEN);
+  projStore.remove(LS_COMPACT);
   sidebarEl.classList.remove('compact');
   buildSidebar();
   updateToggleAllLabel();
@@ -905,7 +930,7 @@ document.getElementById('mob-sidebar-btn')?.addEventListener('click', () => {
 
 // ---------- Init ----------
 (function init() {
-  const savedCompact = localStorage.getItem(LS_COMPACT) === "1";
+  const savedCompact = projStore.get(LS_COMPACT) === "1";
   sidebarEl.classList.toggle('compact', savedCompact);
 
   buildSidebar();
@@ -915,12 +940,3 @@ document.getElementById('mob-sidebar-btn')?.addEventListener('click', () => {
 })();
 
 
-// Open all categories on first load
-(function openAllOnce(){
-  const KEY = "proj-acc-open";
-  if (!localStorage.getItem(KEY)) {
-    const all = {};
-    Object.keys(projectsData).forEach(k => all[k] = true);
-    localStorage.setItem(KEY, JSON.stringify(all));
-  }
-})();
